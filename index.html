@@ -92,19 +92,19 @@
 <body class="bg-creamBg text-chocoBrown font-sans antialiased selection:bg-pastelPink selection:text-chocoDark overflow-x-hidden">
 
   <!-- Barra Superior de Anuncios -->
-  <div class="bg-chocoBrown text-creamBg text-xs sm:text-sm py-2 px-4 font-semibold tracking-wide">
+  <div class="bg-chocoBrown text-creamBg text-xs sm:text-sm py-2 px-4 font-semibold tracking-wide w-full">
     <div class="max-w-7xl mx-auto flex items-center justify-center text-center">
       <span>✨ Accesorios, Importados, Maquillaje & Cuidado Capilar • Envíos nacionales desde $12.000 🇨🇴</span>
     </div>
   </div>
 
   <!-- Header / Navegación Principal Minimalista -->
-  <header class="sticky top-0 z-40 bg-creamBg/95 backdrop-blur-md border-b border-pastelBlush transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 w-full bg-creamBg/95 backdrop-blur-md border-b border-pastelBlush transition-all">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3">
       
       <!-- Logo de la Marca -->
-      <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 group shrink-0">
-        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-pastelPink border-2 border-chocoBrown flex items-center justify-center overflow-hidden shadow-xs group-hover:rotate-12 transition-transform">
+      <a href="#" onclick="resetFilters()" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
+        <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-pastelPink border-2 border-chocoBrown flex items-center justify-center overflow-hidden shadow-xs group-hover:rotate-12 transition-transform shrink-0">
           <img
             src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/logo.png"
             alt="Logo hairclips.atita"
@@ -113,42 +113,40 @@
           />
         </span>
         <div class="leading-none">
-          <span class="font-retro font-extrabold text-xl sm:text-2xl tracking-tight text-chocoBrown block">
+          <span class="font-retro font-extrabold text-base sm:text-2xl tracking-tight text-chocoBrown block whitespace-nowrap">
             hairclips<span class="text-bubblegum">.</span>atita
           </span>
         </div>
       </a>
 
-      <!-- Cinta en movimiento de categorías en el espacio central del header -->
-      <div class="hidden md:flex flex-1 min-w-0 mx-3 overflow-hidden relative py-1 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-        <div class="flex items-center gap-2 whitespace-nowrap animate-marquee hover:[animation-play-state:paused] w-max">
-          <button type="button" onclick="navigateToCategory('Accesorios Capilares')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🌸 Accesorios</button>
-          <button type="button" onclick="navigateToCategory('Scrunchies')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🎀 Scrunchies</button>
-          <button type="button" onclick="navigateToCategory('Cepillos y Otros')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🪮 Cepillos y Otros</button>
-          <button type="button" onclick="navigateToCategory('Productos Importados')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">✨ Importados</button>
-          <button type="button" onclick="navigateToCategory('Maquillaje')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">💄 Maquillaje</button>
-          <button type="button" onclick="navigateToCategory('Dupes de Maquillaje')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">💋 Dupes de Maquillaje</button>
-          <button type="button" onclick="navigateToCategory('Cuidado Capilar')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🧴 Cuidado Capilar</button>
-          <button type="button" onclick="navigateToCategory('Skin Care Girly')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🫧 Skin Care Girly</button>
-          <button type="button" onclick="navigateToCategory('Glow Shine by Yaja')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">✨ Glow Shine by Yaja</button>
-          <button type="button" onclick="navigateToCategory('Juguetes / Peluches')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🧸 Juguetes / Peluches</button>
-
-          <!-- Duplicado fluido para bucle continuo -->
-          <button type="button" onclick="navigateToCategory('Accesorios Capilares')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🌸 Accesorios</button>
-          <button type="button" onclick="navigateToCategory('Scrunchies')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🎀 Scrunchies</button>
-          <button type="button" onclick="navigateToCategory('Cepillos y Otros')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🪮 Cepillos y Otros</button>
-          <button type="button" onclick="navigateToCategory('Productos Importados')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">✨ Importados</button>
-          <button type="button" onclick="navigateToCategory('Maquillaje')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">💄 Maquillaje</button>
-          <button type="button" onclick="navigateToCategory('Dupes de Maquillaje')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">💋 Dupes de Maquillaje</button>
-          <button type="button" onclick="navigateToCategory('Cuidado Capilar')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🧴 Cuidado Capilar</button>
-          <button type="button" onclick="navigateToCategory('Skin Care Girly')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🫧 Skin Care Girly</button>
-          <button type="button" onclick="navigateToCategory('Glow Shine by Yaja')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">✨ Glow Shine by Yaja</button>
-          <button type="button" onclick="navigateToCategory('Juguetes / Peluches')" class="px-3 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg border border-pastelBlush text-chocoBrown text-xs font-bold transition-colors cursor-pointer">🧸 Juguetes / Peluches</button>
+      <!-- Buscador rápido en el espacio central del header -->
+      <div class="hidden md:flex flex-1 max-w-md mx-3 items-center">
+        <div class="relative w-full flex items-center">
+          <span class="absolute left-3.5 text-chocoBrown/60 pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </span>
+          <input
+            id="header-search-input"
+            type="text"
+            placeholder="Buscar productos, tonos o marcas..."
+            class="w-full pl-9 pr-8 py-2 rounded-full bg-pastelPink/45 focus:bg-white border border-pastelBlush focus:border-chocoBrown focus:outline-none text-xs font-semibold text-chocoBrown placeholder:text-chocoBrown/55 transition-all"
+          />
+          <button
+            id="header-clear-search-btn"
+            type="button"
+            onclick="clearSearch()"
+            title="Limpiar búsqueda"
+            class="hidden absolute right-2.5 w-5 h-5 rounded-full bg-pastelPink hover:bg-chocoBrown hover:text-white text-chocoBrown flex items-center justify-center text-[10px] font-bold transition-colors cursor-pointer"
+          >
+            ✕
+          </button>
         </div>
       </div>
 
       <!-- Acciones Rápidas: Instagram y Bolsa -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <!-- Botón directo Instagram con usuario -->
         <a 
           href="https://www.instagram.com/hairclips.atita/" 
@@ -156,25 +154,25 @@
           rel="noopener noreferrer"
           title="Instagram @hairclips.atita"
           aria-label="Instagram @hairclips.atita"
-          class="h-9 sm:h-10 px-3 sm:px-3.5 rounded-full bg-pastelPink/60 hover:bg-bubblegum hover:text-white border border-pastelBlush text-chocoBrown flex items-center gap-2 transition-all"
+          class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full bg-pastelPink/60 hover:bg-bubblegum hover:text-white border border-pastelBlush text-chocoBrown flex items-center gap-1.5 sm:gap-2 transition-all shrink-0"
         >
           <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
             <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
           </svg>
-          <span class="text-xs font-bold tracking-tight">@hairclips.atita</span>
+          <span class="hidden sm:inline text-xs font-bold tracking-tight">@hairclips.atita</span>
         </a>
 
         <!-- Botón Bolsa -->
         <button 
           onclick="toggleCart(true)" 
           aria-label="Abrir bolsa de compras"
-          class="relative flex items-center gap-2 bg-chocoBrown hover:bg-chocoDark text-creamBg px-4 py-2.5 rounded-full text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer"
+          class="relative flex items-center gap-1.5 sm:gap-2 bg-chocoBrown hover:bg-chocoDark text-creamBg px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pastelPink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pastelPink shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
           </svg>
-          <span>Tu Bolsa</span>
-          <span id="cart-badge" class="bg-bubblegum text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">
+          <span>Bolsa</span>
+          <span id="cart-badge" class="bg-bubblegum text-white text-[11px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full min-w-[20px] sm:min-w-[22px] text-center">
             0
           </span>
         </button>
@@ -184,7 +182,39 @@
 
   <!-- Sección Hero Original Retro Chic -->
   <section class="relative bg-pastelPink pt-10 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <!-- Elementos decorativos flotantes alrededor del título del Hero -->
+    <div class="pointer-events-none select-none" aria-hidden="true">
+      <img
+        src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/1.png"
+        alt=""
+        class="block absolute top-2 left-2 sm:top-4 sm:left-3 lg:left-6 w-20 sm:w-28 lg:w-36 h-auto object-contain animate-float opacity-95 drop-shadow-md -rotate-12"
+        style="animation-delay: 0s;"
+        onerror="this.style.display='none'"
+      />
+      <img
+        src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/2.png"
+        alt=""
+        class="block absolute top-2 right-2 sm:right-auto sm:top-3 sm:left-[42%] lg:left-[43%] w-18 sm:w-24 lg:w-32 h-auto object-contain animate-float opacity-95 drop-shadow-md rotate-12"
+        style="animation-delay: 0.9s;"
+        onerror="this.style.display='none'"
+      />
+      <img
+        src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/3.png"
+        alt=""
+        class="hidden sm:block absolute top-[44%] left-1 lg:left-4 w-24 lg:w-32 h-auto object-contain animate-float opacity-95 drop-shadow-md rotate-6"
+        style="animation-delay: 1.7s;"
+        onerror="this.style.display='none'"
+      />
+      <img
+        src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/4.png"
+        alt=""
+        class="hidden sm:block absolute top-[45%] left-[42%] lg:left-[44%] w-24 lg:w-32 h-auto object-contain animate-float opacity-95 drop-shadow-md -rotate-6"
+        style="animation-delay: 2.4s;"
+        onerror="this.style.display='none'"
+      />
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       
       <!-- Texto Principal Hero (Izquierda) -->
       <div class="lg:col-span-6 text-center lg:text-left">
@@ -221,18 +251,18 @@
 
         <!-- Logos circulares pequeños de las marcas que manejamos -->
         <div class="mt-7 flex flex-col items-center lg:items-start">
-          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-chocoBrown/70 mb-2.5">
+          <span class="text-xs font-bold uppercase tracking-[0.18em] text-chocoBrown/70 mb-3">
             Marcas que encuentras aquí ✨
           </span>
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-            <img src="https://luegopago.blob.core.windows.net/luegopago-uploads/seller/965/logo-click.jpg.jpeg/f1a23e39-94dd-49ad-92dd-a498eb4c6f81logo-click.jpg.jpeg" alt="Click Hair" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEILBkWFZlqUtm1tSITZQtw3vHOnQpZVKiGsMY8buVFcmDLDELYiDUc1l&s=10" alt="Marca aliada" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6DSXfBvgTSyyFJIuyF7PbB7INI8sTWJ6vcnY7vvGxAR7aquhjTQZGTP8&s=10" alt="Marca aliada" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw69tyQNlRJha8ZK8rkvkcPPC1AqToylVj3o66Bbcwy22dRtj43V4I0gFj&s=10" alt="Marca aliada" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmrKOwmN5UuaIwTV9aFhjATYJ2sm6rpFsj3HZmL1ZTPMH58u4tbaT4059H&s=10" alt="Marca aliada" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeC8Je2sKWTSqjCsls4w8FFkfihN2Au9ru8-9zp8IMGWwsikcysZmU-bs&s=10" alt="Marca aliada" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToBWDie8mSuHvlV9kJk0l__BSFW9ukeJOP-sKmUaWYXo-L6w27TaBfyfk&s=10" alt="Marca aliada" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPEc3-0sDPMZQHxmhr8pcLKx1hXjYvAjZduT8TCzob7-8KLkitEI-8RZQ&s=10" alt="Marca aliada" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+            <img src="https://luegopago.blob.core.windows.net/luegopago-uploads/seller/965/logo-click.jpg.jpeg/f1a23e39-94dd-49ad-92dd-a498eb4c6f81logo-click.jpg.jpeg" alt="Click Hair" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEILBkWFZlqUtm1tSITZQtw3vHOnQpZVKiGsMY8buVFcmDLDELYiDUc1l&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6DSXfBvgTSyyFJIuyF7PbB7INI8sTWJ6vcnY7vvGxAR7aquhjTQZGTP8&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw69tyQNlRJha8ZK8rkvkcPPC1AqToylVj3o66Bbcwy22dRtj43V4I0gFj&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmrKOwmN5UuaIwTV9aFhjATYJ2sm6rpFsj3HZmL1ZTPMH58u4tbaT4059H&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeC8Je2sKWTSqjCsls4w8FFkfihN2Au9ru8-9zp8IMGWwsikcysZmU-bs&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToBWDie8mSuHvlV9kJk0l__BSFW9ukeJOP-sKmUaWYXo-L6w27TaBfyfk&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPEc3-0sDPMZQHxmhr8pcLKx1hXjYvAjZduT8TCzob7-8KLkitEI-8RZQ&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
           </div>
         </div>
       </div>
@@ -2496,9 +2526,13 @@
     function clearSearch() {
       const searchInput = document.getElementById('search-input');
       const clearBtn = document.getElementById('clear-search-btn');
+      const headerSearchInput = document.getElementById('header-search-input');
+      const headerClearBtn = document.getElementById('header-clear-search-btn');
       searchQuery = '';
       if (searchInput) searchInput.value = '';
       if (clearBtn) clearBtn.classList.add('hidden');
+      if (headerSearchInput) headerSearchInput.value = '';
+      if (headerClearBtn) headerClearBtn.classList.add('hidden');
       renderCatalog();
     }
 
@@ -2709,14 +2743,36 @@
     document.addEventListener('DOMContentLoaded', () => {
       const searchInput = document.getElementById('search-input');
       const clearBtn = document.getElementById('clear-search-btn');
+      const headerSearchInput = document.getElementById('header-search-input');
+      const headerClearBtn = document.getElementById('header-clear-search-btn');
+
+      function syncSearchInputs(value, source) {
+        searchQuery = value;
+        const hasText = searchQuery.trim().length > 0;
+
+        if (searchInput && source !== 'main') searchInput.value = value;
+        if (headerSearchInput && source !== 'header') headerSearchInput.value = value;
+        if (clearBtn) clearBtn.classList.toggle('hidden', !hasText);
+        if (headerClearBtn) headerClearBtn.classList.toggle('hidden', !hasText);
+
+        renderCatalog();
+      }
 
       if (searchInput) {
         searchInput.addEventListener('input', (e) => {
-          searchQuery = e.target.value;
-          if (clearBtn) {
-            clearBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+          syncSearchInputs(e.target.value, 'main');
+        });
+      }
+
+      if (headerSearchInput) {
+        headerSearchInput.addEventListener('input', (e) => {
+          syncSearchInputs(e.target.value, 'header');
+        });
+        headerSearchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            const catalogEl = document.getElementById('catalogo-principal');
+            if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
           }
-          renderCatalog();
         });
       }
 
