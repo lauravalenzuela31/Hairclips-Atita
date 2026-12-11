@@ -220,12 +220,32 @@
     .new-sec-box.open { display: grid; }
     @media (max-width: 780px) { .new-sec-box.open { grid-template-columns: 1fr; } }
 
-    /* Filtros y Acordeón de Productos */
+    /* Filtros, Búsqueda Inteligente y Acordeón de Productos */
     .toolbar {
-      display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 0.6rem;
-      margin-bottom: 1rem;
+      display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 0.6rem;
+      margin-bottom: 0.65rem;
     }
     @media (max-width: 760px) { .toolbar { grid-template-columns: 1fr; } }
+    .smart-search-wrap { position: relative; }
+    .clear-search-btn {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      border: none; background: var(--pink-soft); color: var(--brown-dark);
+      width: 22px; height: 22px; border-radius: 50%; font-size: 0.72rem;
+      font-weight: 800; cursor: pointer; display: none;
+    }
+    .clear-search-btn.visible { display: inline-flex; align-items: center; justify-content: center; }
+    .smart-meta-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.5rem; margin-bottom: 1rem; font-size: 0.76rem; color: var(--text-muted);
+    }
+    .quick-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .quick-tag-btn {
+      border: 1px solid var(--pink-border); background: var(--bg-soft);
+      color: var(--brown-dark); border-radius: 999px; padding: 0.2rem 0.6rem;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .quick-tag-btn:hover { background: var(--pink-soft); }
+
     .prod-accordion {
       border: 1.5px solid var(--border-light); border-radius: 16px;
       margin-bottom: 0.65rem; overflow: hidden; background: #FFFFFF;
@@ -403,15 +423,36 @@
       <div class="panel-head">
         <div>
           <h2 class="panel-title">🎀 Productos del Catálogo (<span id="totalProdCount">0</span>)</h2>
-          <p class="panel-sub">Haz clic en cualquier producto para editar foto, precio COP, disponibilidad y variaciones.</p>
+          <p class="panel-sub">Búsqueda inteligente por nombre, sinónimos o errores leves; haz clic para editar foto, precio o estado.</p>
         </div>
         <button type="button" class="pill-btn primary" onclick="createNewProduct()">+ Nuevo producto</button>
       </div>
 
       <div class="toolbar">
-        <input type="text" id="adminSearch" class="ctrl" placeholder="Buscar producto por nombre o variación..." oninput="renderProductsList()" />
+        <div class="smart-search-wrap">
+          <input
+            type="text"
+            id="adminSearch"
+            class="ctrl"
+            style="padding-right:2rem;"
+            placeholder="Búsqueda inteligente: ej. pinzas, gloss, miel, champu, coreano..."
+            oninput="onSmartSearchInput(this.value)"
+          />
+          <button type="button" id="clearAdminSearchBtn" class="clear-search-btn" title="Limpiar búsqueda" onclick="clearAdminSearch()">✕</button>
+        </div>
         <select id="adminCatFilter" class="ctrl" onchange="renderProductsList()"></select>
         <button type="button" class="pill-btn" onclick="saveToLocal()">💾 Guardar cambios</button>
+      </div>
+
+      <div class="smart-meta-bar">
+        <span id="smartSearchStatus">Mostrando todos los productos</span>
+        <div class="quick-tags">
+          <span>Rápidos:</span>
+          <button type="button" class="quick-tag-btn" onclick="setQuickAdminSearch('miel')">🍯 Miel</button>
+          <button type="button" class="quick-tag-btn" onclick="setQuickAdminSearch('gloss')">💋 Gloss</button>
+          <button type="button" class="quick-tag-btn" onclick="setQuickAdminSearch('pinzas')">🦋 Pinzas</button>
+          <button type="button" class="quick-tag-btn" onclick="setQuickAdminSearch('coreano')">🇰🇷 Coreano</button>
+        </div>
       </div>
 
       <div id="productsAccordionList"></div>
@@ -459,7 +500,7 @@
 
   <script>
     const ADMIN_PASS_KEY = "hairclips_atita_admin_auth_v1";
-    const ADMIN_SECRET_PASS = "Atita2026"; // Cambia esta contraseña por la tuya
+    const ADMIN_SECRET_PASS = "Atita934";
 
     function checkAdminAuth() {
       const lockEl = document.getElementById("admin-lock-screen");
@@ -556,6 +597,111 @@
       return "$" + Number(val || 0).toLocaleString("es-CO") + " COP";
     }
 
+    /* --- BÚSQUEDA INTELIGENTE --- */
+    const ADMIN_SEARCH_SYNONYMS = {
+      pinza: ["gancho", "clip", "broche", "figurita", "accesorio"],
+      gancho: ["pinza", "clip", "broche", "accesorio"],
+      brillo: ["gloss", "lip oil", "shimmer", "iluminador"],
+      gloss: ["brillo", "lip oil", "labial"],
+      miel: ["honey", "click hair", "mascarilla", "perfume"],
+      champu: ["shampoo", "capilar", "cabello"],
+      shampoo: ["champu", "capilar", "cabello"],
+      peluche: ["muñeco", "jorge", "osito", "conejito", "juguete"],
+      coreano: ["k-beauty", "skincare", "medicube", "biodance", "althea", "skin1004"],
+      rubor: ["blush", "colorete", "mejillas"]
+    };
+
+    function normalizeAdminText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function adminLevenshtein(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[a.length][b.length];
+    }
+
+    function getAdminProductScore(product, rawQuery) {
+      const cleanQuery = normalizeAdminText(rawQuery);
+      if (!cleanQuery) return 1;
+
+      const nameNorm = normalizeAdminText(product.name);
+      const catNorm = normalizeAdminText(product.category);
+      const subNorm = normalizeAdminText(product.subSection || "");
+      const varNorm = normalizeAdminText(product.variants || "");
+      const descNorm = normalizeAdminText(product.desc || "");
+      const haystack = `${nameNorm} ${subNorm} ${catNorm} ${varNorm} ${descNorm}`;
+      const words = haystack.split(" ").filter(Boolean);
+
+      if (nameNorm.includes(cleanQuery)) return 100;
+      if (haystack.includes(cleanQuery)) return 80;
+
+      const tokens = cleanQuery.split(" ").filter(Boolean);
+      let score = 0;
+
+      for (const token of tokens) {
+        let best = 0;
+        if (nameNorm.includes(token)) best = Math.max(best, 50);
+        else if (subNorm.includes(token) || catNorm.includes(token)) best = Math.max(best, 40);
+        else if (haystack.includes(token)) best = Math.max(best, 30);
+
+        const syns = ADMIN_SEARCH_SYNONYMS[token] || [];
+        for (const syn of syns) {
+          if (haystack.includes(normalizeAdminText(syn))) {
+            best = Math.max(best, 28);
+          }
+        }
+
+        if (best === 0 && token.length >= 3) {
+          const maxDist = token.length <= 4 ? 1 : 2;
+          for (const w of words) {
+            if (Math.abs(w.length - token.length) > maxDist) continue;
+            const d = adminLevenshtein(token, w);
+            if (d <= maxDist) {
+              best = Math.max(best, 22 - d * 5);
+            }
+          }
+        }
+
+        if (best === 0) return 0;
+        score += best;
+      }
+      return score;
+    }
+
+    function onSmartSearchInput(val) {
+      const clearBtn = document.getElementById("clearAdminSearchBtn");
+      if (clearBtn) clearBtn.classList.toggle("visible", val.trim().length > 0);
+      renderProductsList();
+    }
+
+    function clearAdminSearch() {
+      const input = document.getElementById("adminSearch");
+      if (input) input.value = "";
+      onSmartSearchInput("");
+    }
+
+    function setQuickAdminSearch(term) {
+      const input = document.getElementById("adminSearch");
+      if (input) input.value = term;
+      onSmartSearchInput(term);
+    }
+
     /* --- LOGOS DE MARCAS --- */
     function renderBrands() {
       const strip = document.getElementById("brandLogosStrip");
@@ -643,15 +789,37 @@
     /* --- PRODUCTOS --- */
     function renderProductsList() {
       const list = document.getElementById("productsAccordionList");
-      const q = (document.getElementById("adminSearch").value || "").trim().toLowerCase();
+      const q = (document.getElementById("adminSearch").value || "").trim();
       const cat = document.getElementById("adminCatFilter").value;
+      const statusEl = document.getElementById("smartSearchStatus");
       document.getElementById("totalProdCount").textContent = state.products.length;
 
-      const filtered = state.products.filter(p => {
-        if (cat !== "ALL" && !p.category.toLowerCase().includes(cat.toLowerCase())) return false;
-        if (!q) return true;
-        return p.name.toLowerCase().includes(q) || (p.variants || "").toLowerCase().includes(q) || (p.subSection || "").toLowerCase().includes(q);
-      });
+      const scored = state.products
+        .map(p => ({ product: p, score: getAdminProductScore(p, q) }))
+        .filter(({ product, score }) => {
+          if (score <= 0) return false;
+          if (!q && cat !== "ALL" && !product.category.toLowerCase().includes(cat.toLowerCase())) {
+            return false;
+          }
+          return true;
+        });
+
+      if (q) {
+        scored.sort((a, b) => b.score - a.score);
+      }
+
+      const filtered = scored.map(entry => entry.product);
+
+      if (statusEl) {
+        statusEl.textContent = q
+          ? `Búsqueda inteligente para "${q}": ${filtered.length} resultado${filtered.length === 1 ? "" : "s"}`
+          : `Mostrando ${filtered.length} producto${filtered.length === 1 ? "" : "s"}`;
+      }
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="padding:1.25rem; text-align:center; background:var(--bg-soft); border-radius:16px; color:var(--text-muted); font-size:0.84rem;">No encontramos productos para "<strong>${q}</strong>". Prueba con otro término o limpia la búsqueda.</div>`;
+        return;
+      }
 
       list.innerHTML = filtered.map(p => {
         const isOpen = openProductId === p.id;

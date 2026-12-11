@@ -13,6 +13,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
+  <!-- Firebase SDKs (Compat para integración directa en un solo archivo) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
   <!-- Tailwind Custom Config -->
   <script>
     tailwind.config = {
@@ -130,6 +134,7 @@
           <input
             id="header-search-input"
             type="text"
+            autocomplete="off"
             placeholder="Buscar productos, tonos o marcas..."
             class="w-full pl-9 pr-8 py-2 rounded-full bg-pastelPink/45 focus:bg-white border border-pastelBlush focus:border-chocoBrown focus:outline-none text-xs font-semibold text-chocoBrown placeholder:text-chocoBrown/55 transition-all"
           />
@@ -142,6 +147,8 @@
           >
             ✕
           </button>
+          <!-- Sugerencias inteligentes en tiempo real (Header) -->
+          <div id="header-search-suggestions" class="hidden absolute left-0 right-0 top-full mt-2 bg-white border-2 border-pastelBlush rounded-2xl shadow-xl z-50 overflow-hidden max-h-80 overflow-y-auto"></div>
         </div>
       </div>
 
@@ -162,16 +169,16 @@
           <span class="hidden sm:inline text-xs font-bold tracking-tight">@hairclips.atita</span>
         </a>
 
-        <!-- Botón Bolsa -->
+        <!-- Botón Carrito -->
         <button 
           onclick="toggleCart(true)" 
-          aria-label="Abrir bolsa de compras"
+          aria-label="Abrir carrito de compras"
           class="relative flex items-center gap-1.5 sm:gap-2 bg-chocoBrown hover:bg-chocoDark text-creamBg px-3 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
         >
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-pastelPink shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
           </svg>
-          <span>Bolsa</span>
+          <span>Carrito</span>
           <span id="cart-badge" class="bg-bubblegum text-white text-[11px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full min-w-[20px] sm:min-w-[22px] text-center">
             0
           </span>
@@ -181,50 +188,50 @@
   </header>
 
   <!-- Sección Hero Original Retro Chic -->
-  <section class="relative bg-pastelPink pt-10 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
-    <!-- Elementos decorativos flotantes alrededor del título del Hero -->
-    <div class="pointer-events-none select-none" aria-hidden="true">
+  <section class="relative bg-pastelPink pt-8 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+    <!-- Elementos decorativos flotantes alrededor del título del Hero (solo en tablet/escritorio para no encimar texto en móvil) -->
+    <div class="hidden sm:block pointer-events-none select-none" aria-hidden="true">
       <img
         src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/1.png"
         alt=""
-        class="block absolute top-2 left-2 sm:top-4 sm:left-3 lg:left-6 w-20 sm:w-28 lg:w-36 h-auto object-contain animate-float opacity-95 drop-shadow-md -rotate-12"
+        class="block absolute top-4 left-3 lg:left-6 w-24 lg:w-32 h-auto object-contain animate-float opacity-90 drop-shadow-md -rotate-12"
         style="animation-delay: 0s;"
         onerror="this.style.display='none'"
       />
       <img
         src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/2.png"
         alt=""
-        class="block absolute top-2 right-2 sm:right-auto sm:top-3 sm:left-[42%] lg:left-[43%] w-18 sm:w-24 lg:w-32 h-auto object-contain animate-float opacity-95 drop-shadow-md rotate-12"
+        class="block absolute top-3 left-[42%] lg:left-[43%] w-22 lg:w-28 h-auto object-contain animate-float opacity-90 drop-shadow-md rotate-12"
         style="animation-delay: 0.9s;"
         onerror="this.style.display='none'"
       />
       <img
         src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/3.png"
         alt=""
-        class="hidden sm:block absolute top-[44%] left-1 lg:left-4 w-24 lg:w-32 h-auto object-contain animate-float opacity-95 drop-shadow-md rotate-6"
+        class="block absolute top-[44%] left-1 lg:left-4 w-24 lg:w-32 h-auto object-contain animate-float opacity-90 drop-shadow-md rotate-6"
         style="animation-delay: 1.7s;"
         onerror="this.style.display='none'"
       />
       <img
         src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/4.png"
         alt=""
-        class="hidden sm:block absolute top-[45%] left-[42%] lg:left-[44%] w-24 lg:w-32 h-auto object-contain animate-float opacity-95 drop-shadow-md -rotate-6"
+        class="block absolute top-[45%] left-[42%] lg:left-[44%] w-24 lg:w-32 h-auto object-contain animate-float opacity-90 drop-shadow-md -rotate-6"
         style="animation-delay: 2.4s;"
         onerror="this.style.display='none'"
       />
     </div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
       
       <!-- Texto Principal Hero (Izquierda) -->
-      <div class="lg:col-span-6 text-center lg:text-left">
+      <div class="lg:col-span-6 text-center lg:text-left bg-pastelPink/85 sm:bg-transparent rounded-3xl p-2 sm:p-0">
         <span class="font-script text-3xl sm:text-4xl text-bubblegum block mb-1">
           Tu rincón favorito de belleza
         </span>
-        <h1 class="font-retro font-extrabold text-3xl sm:text-5xl lg:text-[3.3rem] text-chocoBrown leading-[1.12] tracking-tight mb-5">
+        <h1 class="font-retro font-extrabold text-3xl sm:text-5xl lg:text-[3.3rem] text-chocoBrown leading-[1.12] tracking-tight mb-4 sm:mb-5">
           Accesorios y belleza con vibra <span class="italic text-bubblegum">dulce & chic.</span>
         </h1>
-        <p class="text-chocoBrown/85 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+        <p class="text-chocoBrown/90 text-sm sm:text-lg max-w-xl mx-auto lg:mx-0 mb-6 sm:mb-8 leading-relaxed">
           Descubre nuestros accesorios más pedidos, maquillaje nacional e importado. Escoge tus productos favoritos y pídelo directo por whatsapp.
         </p>
 
@@ -255,14 +262,83 @@
             Marcas que encuentras aquí ✨
           </span>
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-            <img src="https://luegopago.blob.core.windows.net/luegopago-uploads/seller/965/logo-click.jpg.jpeg/f1a23e39-94dd-49ad-92dd-a498eb4c6f81logo-click.jpg.jpeg" alt="Click Hair" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEILBkWFZlqUtm1tSITZQtw3vHOnQpZVKiGsMY8buVFcmDLDELYiDUc1l&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6DSXfBvgTSyyFJIuyF7PbB7INI8sTWJ6vcnY7vvGxAR7aquhjTQZGTP8&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw69tyQNlRJha8ZK8rkvkcPPC1AqToylVj3o66Bbcwy22dRtj43V4I0gFj&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmrKOwmN5UuaIwTV9aFhjATYJ2sm6rpFsj3HZmL1ZTPMH58u4tbaT4059H&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeC8Je2sKWTSqjCsls4w8FFkfihN2Au9ru8-9zp8IMGWwsikcysZmU-bs&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToBWDie8mSuHvlV9kJk0l__BSFW9ukeJOP-sKmUaWYXo-L6w27TaBfyfk&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPEc3-0sDPMZQHxmhr8pcLKx1hXjYvAjZduT8TCzob7-8KLkitEI-8RZQ&s=10" alt="Marca aliada" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            <button
+              type="button"
+              onclick="goToClickHairProducts()"
+              title="Ver productos de Click Hair"
+              aria-label="Ver productos de Click Hair"
+              class="rounded-full focus:outline-none focus:ring-2 focus:ring-bubblegum cursor-pointer"
+            >
+              <img src="https://luegopago.blob.core.windows.net/luegopago-uploads/seller/965/logo-click.jpg.jpeg/f1a23e39-94dd-49ad-92dd-a498eb4c6f81logo-click.jpg.jpeg" alt="Click Hair" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            </button>
+            <button
+              type="button"
+              onclick="goToRitualBotanicoProducts()"
+              title="Ver productos de Ritual Botánico"
+              aria-label="Ver productos de Ritual Botánico"
+              class="rounded-full focus:outline-none focus:ring-2 focus:ring-bubblegum cursor-pointer"
+            >
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEILBkWFZlqUtm1tSITZQtw3vHOnQpZVKiGsMY8buVFcmDLDELYiDUc1l&s=10"
+                alt="Ritual Botánico - Belleza Natural"
+                onerror="this.onerror=null; this.src='image_cc8742.png';"
+                class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform"
+              />
+            </button>
+            <button
+              type="button"
+              onclick="goToLluviaDeEstrellasProducts()"
+              title="Ver productos de Lluvia de Estrellas"
+              aria-label="Ver productos de Lluvia de Estrellas"
+              class="rounded-full focus:outline-none focus:ring-2 focus:ring-bubblegum cursor-pointer"
+            >
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6DSXfBvgTSyyFJIuyF7PbB7INI8sTWJ6vcnY7vvGxAR7aquhjTQZGTP8&s=10" alt="Lluvia de Estrellas" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            </button>
+            <button
+              type="button"
+              onclick="goToLluviaDeEstrellasProducts()"
+              title="Ver productos de Lluvia de Estrellas"
+              aria-label="Ver productos de Lluvia de Estrellas"
+              class="rounded-full focus:outline-none focus:ring-2 focus:ring-bubblegum cursor-pointer"
+            >
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw69tyQNlRJha8ZK8rkvkcPPC1AqToylVj3o66Bbcwy22dRtj43V4I0gFj&s=10" alt="Lluvia de Estrellas" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            </button>
+            <button
+              type="button"
+              onclick="goToOleCapilarProducts()"
+              title="Ver productos de Olé Capilar"
+              aria-label="Ver productos de Olé Capilar"
+              class="rounded-full focus:outline-none focus:ring-2 focus:ring-bubblegum cursor-pointer"
+            >
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmrKOwmN5UuaIwTV9aFhjATYJ2sm6rpFsj3HZmL1ZTPMH58u4tbaT4059H&s=10" alt="Olé Capilar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            </button>
+            <button
+              type="button"
+              onclick="goToSkinCareGirlyProducts()"
+              title="Ver productos de Skin Care Girly"
+              aria-label="Ver productos de Skin Care Girly"
+              class="rounded-full focus:outline-none focus:ring-2 focus:ring-bubblegum cursor-pointer"
+            >
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeC8Je2sKWTSqjCsls4w8FFkfihN2Au9ru8-9zp8IMGWwsikcysZmU-bs&s=10" alt="Skin Care Girly" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            </button>
+            <button
+              type="button"
+              onclick="goToProsaProducts()"
+              title="Ver productos de Prosa en Maquillaje"
+              aria-label="Ver productos de Prosa en Maquillaje"
+              class="rounded-full focus:outline-none focus:ring-2 focus:ring-bubblegum cursor-pointer"
+            >
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToBWDie8mSuHvlV9kJk0l__BSFW9ukeJOP-sKmUaWYXo-L6w27TaBfyfk&s=10" alt="Prosa Maquillaje" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            </button>
+            <button
+              type="button"
+              onclick="goToMajikalProducts()"
+              title="Ver productos de Majikal en Maquillaje"
+              aria-label="Ver productos de Majikal en Maquillaje"
+              class="rounded-full focus:outline-none focus:ring-2 focus:ring-bubblegum cursor-pointer"
+            >
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPEc3-0sDPMZQHxmhr8pcLKx1hXjYvAjZduT8TCzob7-8KLkitEI-8RZQ&s=10" alt="Majikal Maquillaje" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover bg-white border-2 border-white shadow-sm hover:scale-110 transition-transform" />
+            </button>
           </div>
         </div>
       </div>
@@ -272,11 +348,10 @@
         <div class="relative w-full max-w-md flex items-center justify-center">
           <!-- Aura / degradado rosado intenso detrás de la foto -->
           <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-[#EC4899]/75 via-[#F472B6]/80 to-[#FBCFE8]/90 blur-3xl scale-110 pointer-events-none"></div>
-          <div class="absolute inset-4 rounded-full bg-[#F43F5E]/40 blur-2xl pointer-events-none"></div>
-
-          <!-- Carrusel / Galería en movimiento con las 6 fotos reales -->
+          <!-- Carrusel / Galería en movimiento con las fotos reales -->
           <div id="hero-carousel" class="relative z-10 w-full aspect-[4/5] rounded-3xl overflow-hidden shadow-[0_18px_40px_rgba(219,39,119,0.45)] border-4 border-white/85 bg-pastelPink">
-            <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/6.jpeg" alt="hairclips.atita colección 6" class="hero-slide absolute inset-0 w-full h-full object-cover transition-all duration-700 opacity-100 scale-100" />
+            <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/11.jpeg" alt="hairclips.atita colección colibríes" class="hero-slide absolute inset-0 w-full h-full object-cover transition-all duration-700 opacity-100 scale-100" />
+            <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/6.jpeg" alt="hairclips.atita colección 6" class="hero-slide absolute inset-0 w-full h-full object-cover transition-all duration-700 opacity-0 scale-105" />
             <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/5.jpeg" alt="hairclips.atita colección 5" class="hero-slide absolute inset-0 w-full h-full object-cover transition-all duration-700 opacity-0 scale-105" />
             <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/1.jpeg" alt="hairclips.atita colección 1" class="hero-slide absolute inset-0 w-full h-full object-cover transition-all duration-700 opacity-0 scale-105" />
             <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/2.jpeg" alt="hairclips.atita colección 2" class="hero-slide absolute inset-0 w-full h-full object-cover transition-all duration-700 opacity-0 scale-105" />
@@ -293,12 +368,13 @@
 
             <!-- Indicadores inferiores -->
             <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-white/80 backdrop-blur-xs px-3 py-1.5 rounded-full shadow-xs">
-              <button type="button" onclick="goToHeroSlide(0)" aria-label="Ir a foto 1" class="hero-dot w-2.5 h-2 rounded-full bg-bubblegumDark transition-all cursor-pointer"></button>
+              <button type="button" onclick="goToHeroSlide(0)" aria-label="Ir a foto 1" class="hero-dot w-4 h-2 rounded-full bg-bubblegumDark transition-all cursor-pointer"></button>
               <button type="button" onclick="goToHeroSlide(1)" aria-label="Ir a foto 2" class="hero-dot w-2 h-2 rounded-full bg-chocoBrown/35 transition-all cursor-pointer"></button>
               <button type="button" onclick="goToHeroSlide(2)" aria-label="Ir a foto 3" class="hero-dot w-2 h-2 rounded-full bg-chocoBrown/35 transition-all cursor-pointer"></button>
               <button type="button" onclick="goToHeroSlide(3)" aria-label="Ir a foto 4" class="hero-dot w-2 h-2 rounded-full bg-chocoBrown/35 transition-all cursor-pointer"></button>
               <button type="button" onclick="goToHeroSlide(4)" aria-label="Ir a foto 5" class="hero-dot w-2 h-2 rounded-full bg-chocoBrown/35 transition-all cursor-pointer"></button>
               <button type="button" onclick="goToHeroSlide(5)" aria-label="Ir a foto 6" class="hero-dot w-2 h-2 rounded-full bg-chocoBrown/35 transition-all cursor-pointer"></button>
+              <button type="button" onclick="goToHeroSlide(6)" aria-label="Ir a foto 7" class="hero-dot w-2 h-2 rounded-full bg-chocoBrown/35 transition-all cursor-pointer"></button>
             </div>
           </div>
         </div>
@@ -370,10 +446,10 @@
               </svg>
             </button>
 
-            <!-- Etiqueta 2: Pinza Abejita Grande -->
-            <button onclick="addToCart('fig-abejita')" class="group flex flex-col items-end cursor-pointer">
+            <!-- Etiqueta 2: Pascal de Rapunzel -->
+            <button onclick="addToCart('acc-pascal-rapunzel')" class="group flex flex-col items-end cursor-pointer">
               <span class="bg-[#EAE0D8] group-hover:bg-chocoBrown group-hover:text-creamBg text-chocoDark text-xs font-bold px-3.5 py-2 rounded-2xl shadow-2xs transition-colors">
-                Pinza Abejita<br/>Grande 🐝
+                Pascal de<br/>Rapunzel 🦎
               </span>
               <svg class="w-12 h-7 text-chocoDark/75 -mr-4 mt-1 group-hover:translate-x-1 transition-transform" viewBox="0 0 60 35" fill="none">
                 <path d="M5 24 C20 6, 38 8, 52 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -388,7 +464,7 @@
             <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#EC4899]/45 via-[#F472B6]/55 to-[#FBCFE8]/75 blur-3xl scale-105 pointer-events-none"></div>
             <div class="absolute inset-4 rounded-full bg-[#F43F5E]/25 blur-2xl pointer-events-none"></div>
 
-            <div class="relative z-10 w-full max-w-[340px] sm:max-w-[370px] aspect-square rounded-[2rem] border-[3px] border-[#9C8E85] bg-gradient-to-br from-[#F9F3EE] to-[#EDE2D9] shadow-[0_14px_34px_rgba(219,39,119,0.22)] p-4 flex items-center justify-center">
+            <div class="relative z-10 w-full max-w-[360px] sm:max-w-[400px] aspect-square rounded-[2rem] border-[3px] border-[#9C8E85] bg-gradient-to-br from-[#F9F3EE] to-[#EDE2D9] shadow-[0_14px_34px_rgba(219,39,119,0.22)] p-4 flex items-center justify-center">
               
               <!-- Rejilla Metálica de Fondo -->
               <div class="absolute inset-3 rounded-[1.5rem] border-2 border-[#A89B92]/80 pointer-events-none" style="background-image: linear-gradient(to right, rgba(138, 124, 115, 0.28) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(138, 124, 115, 0.28) 1.5px, transparent 1.5px); background-size: 22px 22px;"></div>
@@ -396,52 +472,39 @@
 
               <!-- 5 Productos Bestsellers estilo Sticker con Borde Blanco -->
               <!-- 1. Arriba Izquierda: Gloss KIKO Milano -->
-              <button onclick="addToCart('imp-kiko')" title="Agregar Gloss KIKO Milano" class="absolute top-3 left-4 sm:top-4 sm:left-5 -rotate-6 hover:rotate-0 hover:scale-105 transition-all bg-white p-2 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
-                <img src="https://i.pinimg.com/736x/49/d9/8a/49d98a4470762ba331133f84755bb7a7.jpg" alt="Gloss KIKO Milano" class="w-20 h-20 sm:w-24 sm:h-24 object-cover rounded-xl" onerror="this.style.display='none'"/>
-                <span class="text-[10px] font-extrabold text-chocoDark mt-1">$75.000</span>
+              <button onclick="addToCart('imp-kiko')" title="Agregar Gloss KIKO Milano" class="absolute top-2.5 left-3 sm:top-3 sm:left-4 -rotate-6 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
+                <img src="https://i.pinimg.com/736x/49/d9/8a/49d98a4470762ba331133f84755bb7a7.jpg" alt="Gloss KIKO Milano" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-xl" onerror="this.style.display='none'"/>
+                <span class="text-[11px] font-extrabold text-chocoDark mt-1">$75.000</span>
               </button>
 
-              <!-- 2. Arriba Derecha: Eye Patches Medicube -->
-              <button onclick="addToCart('imp-medicube')" title="Agregar Parches Medicube" class="absolute top-4 right-4 sm:top-5 sm:right-5 rotate-6 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
-                <div class="w-20 h-20 sm:w-22 sm:h-22 rounded-xl bg-pastelPink/60 flex items-center justify-center">
-                  <svg viewBox="0 0 120 120" class="w-16 h-16"><path d="M30 58 C30 42, 54 44, 54 60 C54 74, 30 74, 30 58 Z" fill="#F9A8D4" stroke="#7E5649" stroke-width="3"/><path d="M66 60 C66 44, 90 42, 90 58 C90 74, 66 74, 66 60 Z" fill="#F9A8D4" stroke="#7E5649" stroke-width="3"/></svg>
-                </div>
-                <span class="text-[10px] font-extrabold text-chocoDark mt-1">$12.000</span>
+              <!-- 2. Arriba Derecha: Perfume capilar de miel Click Hair -->
+              <button onclick="addToCart('ch-perfume-miel')" title="Agregar Perfume capilar de miel Click Hair" class="absolute top-2.5 right-3 sm:top-3 sm:right-4 rotate-6 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
+                <img src="https://palatsi.com.co/wp-content/uploads/2025/10/Diseno_sin_titulo_1_47bb21c9-891f-4b54-a13c-83517bfa579c.jpg" alt="Perfume capilar de miel Click Hair" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-xl" onerror="this.outerHTML='<div class=\'w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-amber-100/70 flex items-center justify-center\'><svg viewBox=\'0 0 120 120\' class=\'w-20 h-20\'><rect x=\'38\' y=\'46\' width=\'44\' height=\'48\' rx=\'12\' fill=\'#F59E0B\' stroke=\'#7E5649\' stroke-width=\'3\'/><circle cx=\'60\' cy=\'32\' r=\'12\' fill=\'#FADADD\' stroke=\'#7E5649\' stroke-width=\'3\'/></svg></div>';" />
+                <span class="text-[11px] font-extrabold text-chocoDark mt-1">$59.900</span>
               </button>
 
-              <!-- 3. Abajo Izquierda: Pinza Abejita Grande -->
-              <button onclick="addToCart('fig-abejita')" title="Agregar Pinza Abejita Grande" class="absolute bottom-7 left-4 sm:bottom-8 sm:left-5 rotate-3 hover:rotate-0 hover:scale-105 transition-all bg-white p-2 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
-                <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-xl bg-amber-50 flex items-center justify-center">
-                  <svg viewBox="0 0 120 120" class="w-16 h-16"><ellipse cx="42" cy="46" rx="15" ry="11" transform="rotate(-25 42 46)" fill="#FFFDFB" stroke="#7E5649" stroke-width="2.5"/><ellipse cx="78" cy="46" rx="15" ry="11" transform="rotate(25 78 46)" fill="#FFFDFB" stroke="#7E5649" stroke-width="2.5"/><ellipse cx="60" cy="64" rx="20" ry="25" fill="#FACC15" stroke="#7E5649" stroke-width="3"/><line x1="42" y1="58" x2="78" y2="58" stroke="#1F2937" stroke-width="5"/><line x1="42" y1="70" x2="78" y2="70" stroke="#1F2937" stroke-width="5"/><circle cx="60" cy="36" r="10" fill="#1F2937" stroke="#7E5649" stroke-width="2.5"/></svg>
-                </div>
-                <span class="text-[10px] font-extrabold text-chocoDark mt-1">$14.000</span>
+              <!-- 3. Abajo Izquierda: Pascal de Rapunzel -->
+              <button onclick="addToCart('acc-pascal-rapunzel')" title="Agregar Pascal de Rapunzel" class="absolute bottom-7 left-3 sm:bottom-8 sm:left-4 rotate-3 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
+                <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/12.jpeg" alt="Pascal de Rapunzel" class="w-22 h-22 sm:w-24 sm:h-24 object-cover rounded-xl" onerror="this.style.display='none'" />
+                <span class="text-[11px] font-extrabold text-chocoDark mt-1">$14.000</span>
               </button>
 
-              <!-- 4. Abajo Derecha: Miel Capilar Click Hair -->
-              <button onclick="addToCart('ch-miel')" title="Agregar Miel Capilar Click Hair" class="absolute bottom-8 right-4 sm:bottom-9 sm:right-5 -rotate-3 hover:rotate-0 hover:scale-105 transition-all bg-white p-2 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
-                <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-xl bg-amber-100/70 flex items-center justify-center">
-                  <svg viewBox="0 0 120 120" class="w-16 h-16"><rect x="44" y="38" width="32" height="58" rx="12" fill="#FBBF24" stroke="#7E5649" stroke-width="3"/><rect x="48" y="20" width="24" height="18" rx="5" fill="#F9A8D4" stroke="#7E5649" stroke-width="3"/></svg>
+              <!-- 4. Abajo Derecha: Gel de Aloe vera -->
+              <button onclick="addToCart('skg-aloe-vera')" title="Agregar Gel de Aloe vera" class="absolute bottom-7 right-3 sm:bottom-8 sm:right-4 -rotate-3 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
+                <div class="w-22 h-22 sm:w-24 sm:h-24 rounded-xl overflow-hidden">
+                  <img src="https://girlymaquillaje.com/wp-content/uploads/2026/10/gel-hidratante-con-aloe-vera-girly-01.webp" alt="Gel de Aloe vera" class="w-full h-full object-cover scale-150" onerror="this.parentElement.outerHTML='<div class=\'w-22 h-22 sm:w-24 sm:h-24 rounded-xl bg-emerald-100/70 flex items-center justify-center text-3xl\'>🌿</div>';" />
                 </div>
-                <span class="text-[10px] font-extrabold text-chocoDark mt-1">$60.900</span>
-              </button>
-
-              <!-- 5. Centro Inferior: Scrunchie Satín XL -->
-              <button onclick="addToCart('scr-grandes')" title="Agregar Scrunchie Satín XL" class="absolute -bottom-3 left-1/2 -translate-x-1/2 -rotate-2 hover:rotate-0 hover:scale-105 transition-all bg-white px-3 py-1.5 rounded-2xl shadow-lg border-4 border-white cursor-pointer flex items-center gap-2">
-                <svg viewBox="0 0 120 120" class="w-10 h-10 shrink-0"><circle cx="60" cy="60" r="34" fill="#F472B6" stroke="#7E5649" stroke-width="3" stroke-dasharray="10 4"/><circle cx="60" cy="60" r="14" fill="#FFFDFB" stroke="#7E5649" stroke-width="3"/></svg>
-                <div class="text-left leading-tight">
-                  <span class="block text-[11px] font-extrabold text-chocoDark">Scrunchie XL</span>
-                  <span class="block text-[10px] font-bold text-bubblegumDark">$7.000</span>
-                </div>
+                <span class="text-[11px] font-extrabold text-chocoDark mt-1">$32.000</span>
               </button>
             </div>
           </div>
 
           <!-- Columna Derecha de Etiquetas (Escritorio) -->
           <div class="hidden md:flex md:col-span-3 flex-col justify-between h-72 py-3 items-start text-left">
-            <!-- Etiqueta 3: Parches Medicube -->
-            <button onclick="addToCart('imp-medicube')" class="group flex flex-col items-start cursor-pointer">
+            <!-- Etiqueta 3: Perfume de miel Click Hair -->
+            <button onclick="addToCart('ch-perfume-miel')" class="group flex flex-col items-start cursor-pointer">
               <span class="bg-[#EAE0D8] group-hover:bg-chocoBrown group-hover:text-creamBg text-chocoDark text-xs font-bold px-3.5 py-2 rounded-2xl shadow-2xs transition-colors">
-                Parches ojos<br/>Medicube 🇰🇷
+                Perfume de miel<br/>Click Hair 🍯
               </span>
               <svg class="w-12 h-7 text-chocoDark/75 -ml-4 mt-1 group-hover:-translate-x-1 transition-transform" viewBox="0 0 60 35" fill="none">
                 <path d="M55 24 C40 6, 22 8, 8 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -449,10 +512,10 @@
               </svg>
             </button>
 
-            <!-- Etiqueta 4: Miel Capilar Click Hair -->
-            <button onclick="addToCart('ch-miel')" class="group flex flex-col items-start cursor-pointer">
+            <!-- Etiqueta 4: Gel de Aloe vera -->
+            <button onclick="addToCart('skg-aloe-vera')" class="group flex flex-col items-start cursor-pointer">
               <span class="bg-[#EAE0D8] group-hover:bg-chocoBrown group-hover:text-creamBg text-chocoDark text-xs font-bold px-3.5 py-2 rounded-2xl shadow-2xs transition-colors">
-                Miel Capilar<br/>Click Hair 🍯
+                Gel de<br/>Aloe vera 🌿
               </span>
               <svg class="w-12 h-7 text-chocoDark/75 -ml-4 mt-1 group-hover:-translate-x-1 transition-transform" viewBox="0 0 60 35" fill="none">
                 <path d="M55 24 C40 6, 22 8, 8 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -465,9 +528,9 @@
         <!-- Píldoras Rápidas en Móvil para agregar directo con un toque -->
         <div class="flex md:hidden flex-wrap items-center justify-center gap-2 mt-7">
           <button onclick="addToCart('imp-kiko')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Gloss KIKO</button>
-          <button onclick="addToCart('imp-medicube')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Parches Medicube</button>
-          <button onclick="addToCart('fig-abejita')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Pinza Abejita</button>
-          <button onclick="addToCart('ch-miel')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Miel Click Hair</button>
+          <button onclick="addToCart('ch-perfume-miel')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Perfume de miel</button>
+          <button onclick="addToCart('acc-pascal-rapunzel')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Pascal de Rapunzel</button>
+          <button onclick="addToCart('skg-aloe-vera')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Gel de Aloe vera</button>
         </div>
       </div>
 
@@ -475,7 +538,7 @@
       <div class="text-center mt-8 sm:mt-10">
         <div class="text-[#B69B8D] text-lg mb-1">🤎</div>
         <p class="font-retro italic text-sm sm:text-base text-chocoBrown/85">
-          Toca cualquier favorito para agregarlo directo a tu bolsa.
+          Toca cualquier favorito para agregarlo directo a tu carrito.
         </p>
       </div>
     </div>
@@ -510,7 +573,8 @@
         <input 
           id="search-input" 
           type="text" 
-          placeholder="Buscar pinzas, gloss, óleo capilar, productos importados, tonos..." 
+          autocomplete="off"
+          placeholder="Buscar pinzas, gloss, miel, pestañina, coreano, scrunchies..." 
           class="w-full pl-12 pr-12 py-3.5 rounded-full bg-white border-2 border-pastelBlush focus:border-chocoBrown focus:outline-none text-chocoBrown placeholder:text-chocoBrown/45 shadow-sm text-sm sm:text-base transition-colors"
         />
         <button 
@@ -521,16 +585,27 @@
         >
           ✕
         </button>
+        <!-- Sugerencias inteligentes en tiempo real (Catálogo) -->
+        <div id="main-search-suggestions" class="hidden absolute left-0 right-0 top-full mt-2 bg-white border-2 border-pastelBlush rounded-3xl shadow-xl z-40 overflow-hidden max-h-80 overflow-y-auto"></div>
+      </div>
+      <!-- Búsquedas rápidas sugeridas -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 mt-3 text-[11px]">
+        <span class="text-chocoBrown/65 font-semibold">Sugerencias:</span>
+        <button type="button" onclick="applyQuickSearch('miel')" class="px-2.5 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg text-chocoBrown font-bold transition-colors cursor-pointer">🍯 Miel</button>
+        <button type="button" onclick="applyQuickSearch('gloss')" class="px-2.5 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg text-chocoBrown font-bold transition-colors cursor-pointer">💋 Gloss</button>
+        <button type="button" onclick="applyQuickSearch('pinzas')" class="px-2.5 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg text-chocoBrown font-bold transition-colors cursor-pointer">🦋 Pinzas</button>
+        <button type="button" onclick="applyQuickSearch('coreano')" class="px-2.5 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg text-chocoBrown font-bold transition-colors cursor-pointer">🇰🇷 Coreano</button>
+        <button type="button" onclick="applyQuickSearch('pestañina')" class="px-2.5 py-1 rounded-full bg-pastelPink/60 hover:bg-chocoBrown hover:text-creamBg text-chocoBrown font-bold transition-colors cursor-pointer">👁️ Pestañina</button>
       </div>
     </div>
 
     <!-- Pestañas de Filtro Rápido por Línea -->
     <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8">
       <button onclick="setCategory('Todos')" data-cat="Todos" class="cat-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-chocoBrown bg-chocoBrown text-creamBg transition-all cursor-pointer">
-        💖 Todos (68)
+        💖 Todos (69)
       </button>
       <button onclick="setCategory('Accesorios Capilares')" data-cat="Accesorios Capilares" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-pastelBlush bg-white hover:border-chocoBrown text-chocoBrown transition-all cursor-pointer">
-        🌸 Accesorios (11)
+        🌸 Accesorios (12)
       </button>
       <button onclick="setCategory('Scrunchies')" data-cat="Scrunchies" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-pastelBlush bg-white hover:border-chocoBrown text-chocoBrown transition-all cursor-pointer">
         🎀 Scrunchies (3)
@@ -551,7 +626,7 @@
         🧴 Cuidado Capilar (22)
       </button>
       <button onclick="setCategory('Skin Care Girly')" data-cat="Skin Care Girly" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-pastelBlush bg-white hover:border-chocoBrown text-chocoBrown transition-all cursor-pointer">
-        🫧 Skin Care Girly (3)
+        🫧 Skin Care Girly (4)
       </button>
       <button onclick="setCategory('Glow Shine by Yaja')" data-cat="Glow Shine by Yaja" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-pastelBlush bg-white hover:border-chocoBrown text-chocoBrown transition-all cursor-pointer">
         ✨ Glow Shine by Yaja (3)
@@ -559,34 +634,6 @@
       <button onclick="setCategory('Juguetes / Peluches')" data-cat="Juguetes / Peluches" class="cat-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-pastelBlush bg-white hover:border-chocoBrown text-chocoBrown transition-all cursor-pointer">
         🧸 Juguetes / Peluches (3)
       </button>
-    </div>
-
-    <!-- Subfiltro Rápido para Subsección Figuritas de Acrílico dentro de Accesorios -->
-    <div id="accessories-sub-bar" class="mb-6 bg-pink-50/90 border-2 border-pastelBlush rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-chocoBrown">
-        <span>🌸 Estilos de Accesorios:</span>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-1.5">
-        <button onclick="setAccessoriesSubSection('Todas')" data-accsub="Todas" class="accsub-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-chocoBrown text-creamBg border border-chocoBrown transition-colors cursor-pointer">Todo Accesorios (11)</button>
-        <button onclick="setAccessoriesSubSection('Figuritas de Acrílico')" data-accsub="Figuritas de Acrílico" class="accsub-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-chocoBrown border border-pastelBlush hover:border-chocoBrown transition-colors cursor-pointer">🐝 Figuritas de Acrílico (6)</button>
-        <button onclick="setAccessoriesSubSection('Clásicos Coquette')" data-accsub="Clásicos Coquette" class="accsub-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-chocoBrown border border-pastelBlush hover:border-chocoBrown transition-colors cursor-pointer">🎀 Clásicos Coquette (5)</button>
-      </div>
-    </div>
-
-    <!-- Subfiltro Rápido por Marca (Exclusivo para Productos Importados) -->
-    <div id="imported-brand-bar" class="mb-6 bg-amber-50/90 border-2 border-pastelBlush rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-chocoBrown">
-        <span>✨ Marcas Importadas:</span>
-      </div>
-      <div class="flex flex-wrap items-center justify-center gap-1.5">
-        <button onclick="setImportedBrand('Todas')" data-brand="Todas" class="brand-pill px-3 py-1.5 rounded-full text-xs font-bold bg-chocoBrown text-creamBg border border-chocoBrown transition-colors cursor-pointer">Todas</button>
-        <button onclick="setImportedBrand('Rare Beauty')" data-brand="Rare Beauty" class="brand-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-chocoBrown border border-pastelBlush hover:border-chocoBrown transition-colors cursor-pointer">Rare Beauty</button>
-        <button onclick="setImportedBrand('Huda Beauty')" data-brand="Huda Beauty" class="brand-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-chocoBrown border border-pastelBlush hover:border-chocoBrown transition-colors cursor-pointer">Huda Beauty</button>
-        <button onclick="setImportedBrand('e.l.f.')" data-brand="e.l.f." class="brand-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-chocoBrown border border-pastelBlush hover:border-chocoBrown transition-colors cursor-pointer">e.l.f.</button>
-        <button onclick="setImportedBrand('KIKO Milano')" data-brand="KIKO Milano" class="brand-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-chocoBrown border border-pastelBlush hover:border-chocoBrown transition-colors cursor-pointer">KIKO Milano</button>
-        <button onclick="setImportedBrand('Skincare Coreano')" data-brand="Skincare Coreano" class="brand-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-chocoBrown border border-pastelBlush hover:border-chocoBrown transition-colors cursor-pointer">Skincare Coreano</button>
-        <button onclick="setImportedBrand('EOS, Vaseline & Regalos')" data-brand="EOS, Vaseline & Regalos" class="brand-pill px-3 py-1.5 rounded-full text-xs font-bold bg-white text-chocoBrown border border-pastelBlush hover:border-chocoBrown transition-colors cursor-pointer">EOS, Vaseline & Regalos</button>
-      </div>
     </div>
 
     <!-- Contador de Resultados -->
@@ -629,7 +676,7 @@
           </div>
           <h3 class="font-retro font-bold text-xl mb-2 text-pastelPink">Elige tus favoritos</h3>
           <p class="text-sm text-creamBg/90 leading-relaxed">
-            Combina accesorios para el cabello, productos importados, maquillaje y cuidado capilar en una misma bolsa.
+            Combina accesorios para el cabello, productos importados, maquillaje y cuidado capilar en un mismo carrito.
           </p>
         </div>
 
@@ -638,9 +685,9 @@
           <div class="w-16 h-16 rounded-full bg-pastelPink text-chocoBrown border-2 border-pastelBlush flex items-center justify-center text-2xl font-retro font-extrabold mb-4 shadow-inner">
             2
           </div>
-          <h3 class="font-retro font-bold text-xl mb-2 text-pastelPink">Arma tu bolsa</h3>
+          <h3 class="font-retro font-bold text-xl mb-2 text-pastelPink">Arma tu carrito</h3>
           <p class="text-sm text-creamBg/90 leading-relaxed">
-            Abre tu bolsa, verifica tonos y cantidades, e ingresa tu nombre, ciudad de envío y método de pago preferido.
+            Abre tu carrito, verifica tonos y cantidades, e ingresa tu nombre, ciudad de envío y método de pago preferido.
           </p>
         </div>
 
@@ -803,10 +850,218 @@
 
       <div class="border-t border-pastelBlush pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-chocoBrown/80">
         <p>© 2026 hairclips.atita • Accesorios, Importados, Maquillaje & Cuidado Capilar.</p>
-        <p class="font-semibold">Pedidos oficiales al +57 311 2345614 🇨🇴</p>
+        <div class="flex items-center gap-3">
+          <p class="font-semibold">Pedidos oficiales al +57 311 2345614 🇨🇴</p>
+          <button
+            type="button"
+            onclick="openAdminAuthModal()"
+            class="px-3 py-1 rounded-full bg-creamBg/90 hover:bg-chocoBrown hover:text-creamBg border border-chocoBrown/40 text-[11px] font-bold text-chocoBrown transition-colors cursor-pointer"
+          >
+            ⚙️ Admin Tienda
+          </button>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Modal de Acceso Protegido al Panel Administrativo -->
+  <div id="admin-auth-modal" class="hidden fixed inset-0 z-50 bg-chocoDark/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-creamBg border-2 border-pastelBlush rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-full bg-pastelPink border border-pastelBlush flex items-center justify-center text-xl mx-auto mb-3">🔐</div>
+      <h3 class="font-retro font-extrabold text-xl text-chocoBrown mb-1">Panel hairclips.atita</h3>
+      <p class="text-xs text-chocoBrown/75 mb-4">Ingresa tu clave de administradora para editar productos, fotos, precios y stock en la nube.</p>
+      <input
+        id="admin-password-input"
+        type="password"
+        placeholder="Clave de acceso (ej. atita2026)"
+        onkeydown="if(event.key==='Enter') verifyAdminPassword()"
+        class="w-full px-4 py-2.5 rounded-full bg-white border-2 border-pastelBlush focus:border-chocoBrown focus:outline-none text-sm text-center text-chocoBrown mb-2"
+      />
+      <p id="admin-auth-error" class="hidden text-xs font-bold text-bubblegumDark mb-2">⚠️ Clave incorrecta. Intenta nuevamente.</p>
+      <div class="flex items-center gap-2 mt-3">
+        <button type="button" onclick="closeAdminAuthModal()" class="flex-1 py-2.5 rounded-full bg-white border border-pastelBlush text-xs font-bold text-chocoBrown hover:bg-pastelPink/40 cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" onclick="verifyAdminPassword()" class="flex-1 py-2.5 rounded-full bg-chocoBrown hover:bg-chocoDark text-creamBg text-xs font-bold cursor-pointer">
+          Entrar al Panel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer / Modal Completo del Panel Administrativo en la Nube -->
+  <div id="admin-panel-modal" class="hidden fixed inset-0 z-50 bg-chocoDark/55 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-5xl mx-auto bg-creamBg border-2 border-pastelBlush rounded-[2rem] shadow-2xl overflow-hidden my-4">
+      <!-- Barra superior del Panel -->
+      <div class="bg-pastelPink px-5 py-4 border-b border-pastelBlush flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-chocoBrown text-creamBg font-retro font-extrabold flex items-center justify-center text-sm">ha</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-retro font-extrabold text-lg text-chocoBrown leading-none">hairclips.atita</h3>
+              <span id="cloud-status-badge" class="px-2.5 py-0.5 rounded-full bg-white border border-pastelBlush text-[10px] font-extrabold text-chocoBrown">
+                ☁️ Modo Local (Listo para Firebase)
+              </span>
+            </div>
+            <p class="text-[11px] text-chocoBrown/75 mt-0.5">Sube productos, fotos, precios, variaciones y sincroniza en vivo</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="toggleFirebaseConfigBox()" class="px-3.5 py-2 rounded-full bg-white hover:bg-pastelBlush text-chocoBrown border border-pastelBlush text-xs font-bold cursor-pointer">
+            🔥 Conectar Firebase
+          </button>
+          <button type="button" onclick="openNewAdminProductForm()" class="px-4 py-2 rounded-full bg-chocoBrown hover:bg-chocoDark text-creamBg text-xs font-bold shadow-xs cursor-pointer">
+            + Nuevo producto
+          </button>
+          <button type="button" onclick="closeAdminPanel()" class="w-8 h-8 rounded-full bg-white hover:bg-chocoBrown hover:text-white text-chocoBrown font-bold flex items-center justify-center cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Configuración rápida de Firebase (Opcional para sincronización global) -->
+      <div id="firebase-config-box" class="hidden bg-white border-b border-pastelBlush p-5 space-y-3">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h4 class="font-retro font-bold text-base text-chocoBrown">🔥 Conexión a Firebase Firestore (Nube en Tiempo Real)</h4>
+            <p class="text-xs text-chocoBrown/75">Pega aquí la configuración JSON de tu proyecto de Firebase (Project Settings → Web App) para que todos los cambios se guarden en la nube y tus clientas los vean al instante en GitHub Pages.</p>
+          </div>
+          <button type="button" onclick="toggleFirebaseConfigBox()" class="text-xs font-bold text-chocoBrown/60 hover:text-chocoBrown cursor-pointer">Ocultar</button>
+        </div>
+        <textarea
+          id="firebase-config-textarea"
+          rows="4"
+          placeholder='{"apiKey": "AIza...", "authDomain": "tu-app.firebaseapp.com", "projectId": "tu-app", "storageBucket": "tu-app.appspot.com", "messagingSenderId": "...", "appId": "..."}'
+          class="w-full p-3 rounded-2xl bg-creamBg border border-pastelBlush text-xs font-mono text-chocoBrown focus:border-chocoBrown focus:outline-none"
+        ></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] text-chocoBrown/70">Si aún no pegas tu configuración, tus ediciones se guardan automáticamente en este navegador.</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="syncBaseCatalogToCloud()" class="px-3.5 py-2 rounded-full bg-pastelPink hover:bg-pastelBlush text-chocoBrown text-xs font-bold cursor-pointer">
+              ⬆️ Subir catálogo base a la nube
+            </button>
+            <button type="button" onclick="saveFirebaseConfig()" class="px-4 py-2 rounded-full bg-chocoBrown hover:bg-chocoDark text-creamBg text-xs font-bold cursor-pointer">
+              Guardar y Conectar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario para Crear / Editar Producto -->
+      <div id="admin-product-editor" class="hidden bg-pastelPink/35 border-b border-pastelBlush p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h4 id="admin-editor-title" class="font-retro font-extrabold text-lg text-chocoBrown">✨ Nuevo producto</h4>
+          <button type="button" onclick="closeAdminProductEditor()" class="text-xs font-bold text-chocoBrown/70 hover:text-chocoBrown cursor-pointer">Cerrar formulario ✕</button>
+        </div>
+        <input type="hidden" id="admin-edit-id" />
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div class="md:col-span-8 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-chocoBrown mb-1">Nombre del producto *</label>
+                <input id="admin-prod-name" type="text" placeholder="Ej. Pinza Mariposa Pastel" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pastelBlush text-xs sm:text-sm text-chocoBrown focus:border-chocoBrown focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-chocoBrown mb-1">Precio (COP) *</label>
+                <input id="admin-prod-price" type="number" placeholder="Ej. 14000" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pastelBlush text-xs sm:text-sm text-chocoBrown focus:border-chocoBrown focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-chocoBrown mb-1">Categoría / Línea</label>
+                <select id="admin-prod-category" class="w-full px-3 py-2 rounded-xl bg-white border border-pastelBlush text-xs text-chocoBrown font-semibold focus:border-chocoBrown focus:outline-none">
+                  <option value="Accesorios Capilares">Accesorios Capilares</option>
+                  <option value="Scrunchies">Scrunchies</option>
+                  <option value="Cepillos y Otros">Cepillos y Otros</option>
+                  <option value="Productos Importados">Productos Importados</option>
+                  <option value="Maquillaje">Maquillaje</option>
+                  <option value="Dupes de Maquillaje">Dupes de Maquillaje</option>
+                  <option value="Cuidado Capilar">Cuidado Capilar</option>
+                  <option value="Skin Care Girly">Skin Care Girly</option>
+                  <option value="Glow Shine by Yaja">Glow Shine by Yaja</option>
+                  <option value="Juguetes / Peluches">Juguetes / Peluches</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-chocoBrown mb-1">Subsección / Marca (opcional)</label>
+                <input id="admin-prod-sub" type="text" placeholder="Ej. Pinzas, Click Hair & Body, Majikal..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-pastelBlush text-xs text-chocoBrown focus:border-chocoBrown focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-chocoBrown mb-1">Disponibilidad</label>
+                <select id="admin-prod-status" class="w-full px-3 py-2 rounded-xl bg-white border border-pastelBlush text-xs text-chocoBrown font-semibold focus:border-chocoBrown focus:outline-none">
+                  <option value="available">✓ Disponible</option>
+                  <option value="soldout">🚫 Agotado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-chocoBrown mb-1">Etiqueta destacada (Badge)</label>
+                <input id="admin-prod-badge" type="text" placeholder="Ej. Nuevo ✨, Bestseller 🌸" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pastelBlush text-xs text-chocoBrown focus:border-chocoBrown focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-chocoBrown mb-1">Variaciones / Tonos (separados por coma)</label>
+                <input id="admin-prod-options" type="text" placeholder="Ej. Rosa Pastel, Lila, Crema" class="w-full px-3.5 py-2 rounded-xl bg-white border border-pastelBlush text-xs text-chocoBrown focus:border-chocoBrown focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-chocoBrown mb-1">Enlace directo de foto (https://... o raw.githubusercontent.com) o subir desde equipo</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="admin-prod-image" type="text" oninput="updateAdminImagePreview()" placeholder="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/foto.jpeg" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-pastelBlush text-xs text-chocoBrown focus:border-chocoBrown focus:outline-none" />
+                <label class="px-3.5 py-2 rounded-xl bg-pastelPink hover:bg-pastelBlush text-chocoBrown text-xs font-bold text-center cursor-pointer shrink-0">
+                  📷 Subir foto
+                  <input type="file" accept="image/*" onchange="handleAdminFileUpload(event)" class="hidden" />
+                </label>
+              </div>
+              <p id="admin-blob-warning" class="hidden text-[11px] font-bold text-bubblegumDark mt-1">
+                ⚠️ Detectamos "/blob/" en tu enlace de GitHub. Lo convertiremos automáticamente a "raw.githubusercontent.com" para que cargue la imagen.
+              </p>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-chocoBrown mb-1">Descripción corta</label>
+              <textarea id="admin-prod-desc" rows="2" placeholder="Describe el acabado, tamaño o beneficios del producto..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-pastelBlush text-xs text-chocoBrown focus:border-chocoBrown focus:outline-none resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Vista Previa Cuadrada de Foto -->
+          <div class="md:col-span-4 flex flex-col items-center justify-between bg-white rounded-3xl border border-pastelBlush p-4">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-chocoBrown/70 mb-2">Vista previa cuadrada</span>
+            <div class="w-40 h-40 rounded-2xl bg-pastelPink/40 border border-pastelBlush overflow-hidden flex items-center justify-center">
+              <img id="admin-img-preview" src="" alt="Vista previa" class="hidden w-full h-full object-cover" />
+              <span id="admin-img-placeholder" class="text-3xl">🎀</span>
+            </div>
+            <button type="button" onclick="saveAdminProduct()" class="w-full mt-4 py-2.5 rounded-full bg-chocoBrown hover:bg-chocoDark text-creamBg text-xs font-bold shadow-sm cursor-pointer">
+              💾 Guardar producto
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buscador interno y Lista de Productos del Panel -->
+      <div class="p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-4">
+          <input
+            id="admin-search-input"
+            type="text"
+            oninput="renderAdminProductList()"
+            placeholder="Filtrar productos en el panel..."
+            class="flex-1 px-4 py-2 rounded-full bg-white border border-pastelBlush text-xs sm:text-sm text-chocoBrown focus:border-chocoBrown focus:outline-none"
+          />
+          <button type="button" onclick="resetCatalogToDefault()" class="px-4 py-2 rounded-full bg-white hover:bg-pastelPink/50 border border-pastelBlush text-xs font-bold text-chocoBrown cursor-pointer">
+            ↺ Restaurar catálogo base
+          </button>
+        </div>
+
+        <div id="admin-products-list" class="space-y-2.5 max-h-[55vh] overflow-y-auto pr-1">
+          <!-- Se renderiza dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Botón Flotante Oficial de WhatsApp en Esquina Inferior Derecha -->
   <a 
@@ -823,35 +1078,35 @@
     <span class="hidden sm:inline">WhatsApp</span>
   </a>
 
-  <!-- Botón Flotante Móvil de Bolsa (Esquina Inferior Izquierda) -->
+  <!-- Botón Flotante Móvil de Carrito (Esquina Inferior Izquierda) -->
   <button 
     onclick="toggleCart(true)" 
     id="floating-cart-btn"
     class="fixed bottom-5 left-5 z-30 md:hidden flex items-center gap-2 bg-chocoBrown text-creamBg px-4 py-3 rounded-full shadow-xl border-2 border-pastelBlush font-bold text-xs active:scale-95 transition-transform"
   >
-    <span>🛍️ Bolsa</span>
+    <span>🛒 Carrito</span>
     <span id="floating-cart-badge" class="bg-bubblegum text-white text-xs px-2 py-0.5 rounded-full">0</span>
   </button>
 
   <!-- Toast de Notificación al Agregar Producto -->
   <div id="toast-notification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-chocoDark text-creamBg px-5 py-3 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
     <span>🎀</span>
-    <span id="toast-message">Producto agregado a tu bolsa</span>
+    <span id="toast-message">Producto agregado a tu carrito</span>
   </div>
 
-  <!-- Drawer Lateral de Bolsa de Compras -->
+  <!-- Drawer Lateral de Carrito de Compras -->
   <div id="cart-overlay" onclick="toggleCart(false)" class="hidden fixed inset-0 z-50 bg-chocoDark/45 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
   <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-creamBg shadow-2xl border-l-2 border-pastelBlush flex flex-col translate-x-full transition-transform duration-300">
     <!-- Cabecera del Drawer -->
     <div class="bg-pastelPink px-5 py-4 border-b border-pastelBlush flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="text-xl">🛍️</span>
+        <span class="text-xl">🛒</span>
         <div>
-          <h3 class="font-retro font-extrabold text-lg text-chocoBrown leading-none">Tu Bolsa de Compras</h3>
+          <h3 class="font-retro font-extrabold text-lg text-chocoBrown leading-none">Tu Carrito de Compras</h3>
           <span class="text-[11px] font-semibold text-chocoBrown/75">hairclips.atita • Pedido directo</span>
         </div>
       </div>
-      <button onclick="toggleCart(false)" aria-label="Cerrar bolsa" class="w-8 h-8 rounded-full bg-white hover:bg-chocoBrown hover:text-white text-chocoBrown font-bold flex items-center justify-center transition-colors cursor-pointer">
+      <button onclick="toggleCart(false)" aria-label="Cerrar carrito" class="w-8 h-8 rounded-full bg-white hover:bg-chocoBrown hover:text-white text-chocoBrown font-bold flex items-center justify-center transition-colors cursor-pointer">
         ✕
       </button>
     </div>
@@ -949,25 +1204,30 @@
       {
         id: "seccion-accesorios",
         category: "Accesorios Capilares",
-        badge: "Estilo Coquette, Pastel & Cute 🌸",
+        badge: "ESTILO COQUETTE, PASTEL & CUTE 🌸",
         title: "Accesorios",
-        subtitle: "Pinzas de figuritas de acrílico adorables (abejita, mariposas, vaquita, perritos, mini figuras), pinzas florales, moños de satín y diademas.",
-        accentBg: "bg-pink-50/85",
+        subtitle: "Pinzas, ganchitos, diademas, bananas y más.",
+        accentBg: "bg-gradient-to-r from-[#FCE4EC] via-[#FFF0F5] to-[#FADADD]/60",
         subMenu: [
           { label: "Todo Accesorios", type: "accSub", value: "Todas" },
-          { label: "🐝 Figuritas de Acrílico", type: "accSub", value: "Figuritas de Acrílico" },
-          { label: "🎀 Clásicos Coquette", type: "accSub", value: "Clásicos Coquette" }
+          { label: "🦋 Pinzas", type: "accSub", value: "Pinzas" },
+          { label: "🍓 Ganchitos", type: "accSub", value: "Ganchitos" },
+          { label: "✨ Ganchitos en acrílico", type: "accSub", value: "Ganchitos en acrílico" },
+          { label: "🌿 Ganchitos en acetato de celulosa", type: "accSub", value: "Ganchitos en acetato de celulosa" },
+          { label: "👑 Diademas", type: "accSub", value: "Diademas" },
+          { label: "🍌 Bananas", type: "accSub", value: "Bananas" },
+          { label: "🎀 Más", type: "accSub", value: "Más" }
         ]
       },
       {
         id: "seccion-scrunchies",
         category: "Scrunchies",
-        badge: "Catálogo WhatsApp Business 🎀",
+        badge: "",
         title: "Scrunchies & Gorritos en Satín",
-        subtitle: "Suavidad antifrizz en satín brillante para cuidar tu cabello día y noche: gorritos doble faz, scrunchies grandes y medianas.",
-        accentBg: "bg-pink-100/75",
+        subtitle: "Suavidad antifrizz en satín brillante o en seda Belinda para cuidar tu cabello día y noche: gorritos doble faz, scrunchies grandes y medianas.",
+        accentBg: "bg-gradient-to-r from-[#FADADD]/75 via-[#FCE4EC] to-[#FFFDFB]",
         subMenu: [
-          { label: "Todo Scrunchies & Gorritos", type: "item", value: "Todas" },
+          { label: "Todos", type: "item", value: "Todas" },
           { label: "🌙 Gorritos doble faz", type: "item", value: "scr-gorrito" },
           { label: "🎀 Scrunchies grandes", type: "item", value: "scr-grandes" },
           { label: "✨ Scrunchies medianas", type: "item", value: "scr-medianas" }
@@ -976,12 +1236,12 @@
       {
         id: "seccion-cepillos",
         category: "Cepillos y Otros",
-        badge: "Esenciales & Herramientas 🪮",
+        badge: "HERRAMIENTAS DE PEINADO & RUTINA 🪮",
         title: "Cepillos y Otros",
-        subtitle: "Complementos prácticos para tu rutina diaria: head bands para skincare, cepillo de bambú y cepillo definidor.",
-        accentBg: "bg-rose-50/90",
+        subtitle: "Cepillos de bambú anti-frizz, definidores de rizos y diademas acolchadas tipo nube para skincare y maquillaje.",
+        accentBg: "bg-gradient-to-r from-[#EAF3FF] via-[#FFFDFB] to-[#FCE4EC]/70",
         subMenu: [
-          { label: "Todo Cepillos y Otros", type: "item", value: "Todas" },
+          { label: "Todos", type: "item", value: "Todas" },
           { label: "💖 Head band", type: "item", value: "cep-headband" },
           { label: "🌿 Cepillo de bambú", type: "item", value: "cep-bambu" },
           { label: "🪮 Cepillo definidor", type: "item", value: "cep-definidor" }
@@ -990,143 +1250,158 @@
       {
         id: "seccion-importados",
         category: "Productos Importados",
-        badge: "Productos Importados ✨",
+        badge: "100% ORIGINALES • USA & K-BEAUTY ✨",
         title: "Importados",
-        subtitle: "Tesoros virales de Rare Beauty, Huda Beauty, KIKO Milano, e.l.f., Skincare Coreano (Medicube, Biodance, Dr. Althea, SKIN1004), EOS y Vaseline.",
-        accentBg: "bg-amber-50/85",
+        subtitle: "KIKO Milano, Rare Beauty, Huda Beauty, e.l.f., Skincare Coreano (Medicube, Biodance, SKIN1004, Dr. Althea), EOS, Vaseline y regalos.",
+        accentBg: "bg-gradient-to-r from-[#FEF3C7]/70 via-[#FCE4EC]/80 to-[#EAF3FF]/80",
         subMenu: [
-          { label: "Todas las Marcas", type: "brand", value: "Todas" },
+          { label: "Todas", type: "brand", value: "Todas" },
           { label: "Rare Beauty", type: "brand", value: "Rare Beauty" },
           { label: "Huda Beauty", type: "brand", value: "Huda Beauty" },
           { label: "e.l.f.", type: "brand", value: "e.l.f." },
           { label: "KIKO Milano", type: "brand", value: "KIKO Milano" },
-          { label: "🇰🇷 Skincare Coreano", type: "brand", value: "Skincare Coreano" },
-          { label: "EOS & Vaseline", type: "brand", value: "EOS, Vaseline & Regalos" }
+          { label: "Skincare Coreano", type: "brand", value: "Skincare Coreano" },
+          { label: "EOS, Vaseline & Regalos", type: "brand", value: "EOS, Vaseline & Regalos" }
         ]
       },
       {
         id: "seccion-maquillaje",
         category: "Maquillaje",
-        badge: "Glow & Color 💄",
+        badge: "BRILLO, COLOR & ACABADO JUGOSO 💄",
         title: "Maquillaje",
-        subtitle: "Gloss efecto espejo, rubores cremosos, tintas de labios e iluminadores líquidos para un acabado natural y luminoso.",
-        accentBg: "bg-rose-50/80",
+        subtitle: "Pestañinas, tintas, rubores y brillos de Majikal, Prosa y favoritos para lograr un look luminoso y natural.",
+        accentBg: "bg-gradient-to-r from-[#FCE4EC] via-[#FADADD]/75 to-[#FFFDFB]",
         subMenu: [
-          { label: "Todo Maquillaje", type: "item", value: "Todas" },
-          { label: "💋 Lip Gloss", type: "item", value: "maq-gloss" },
-          { label: "🌸 Rubor Cremoso", type: "item", value: "maq-rubor" },
-          { label: "🍒 Tinta de Labios", type: "item", value: "maq-tinta" },
-          { label: "✨ Iluminador Líquido", type: "item", value: "maq-iluminador" }
+          { label: "Todo Maquillaje", type: "maqSub", value: "Todas" },
+          { label: "✨ Majikal", type: "maqSub", value: "Majikal" },
+          { label: "👁️ Prosa", type: "maqSub", value: "Prosa" },
+          { label: "💄 Esenciales", type: "maqSub", value: "Atita Glow" }
         ]
       },
       {
-        id: "seccion-dupes-maquillaje",
+        id: "seccion-dupes",
         category: "Dupes de Maquillaje",
-        badge: "Favoritos Virales 💋",
+        badge: "FAVORITOS VIRALES A PRECIO DULCE 💋",
         title: "Dupes de Maquillaje",
-        subtitle: "Alternativas increíbles con alta pigmentación, texturas sedosas y acabados virales de lujo a precios súper accesibles.",
-        accentBg: "bg-pink-50/90",
-        subMenu: [
-          { label: "Todos los Dupes", type: "item", value: "Todas" },
-          { label: "💕 Rubor Líquido", type: "item", value: "dupe-blush-liquido" },
-          { label: "💋 Lip Treatment Gloss", type: "item", value: "dupe-lip-peptide" },
-          { label: "🌸 Polvo Suelto", type: "item", value: "dupe-polvo-suelto" }
-        ]
+        subtitle: "Alternativas virales de alta pigmentación y acabado luminoso inspiradas en los bestsellers internacionales.",
+        accentBg: "bg-gradient-to-r from-[#FADADD]/80 via-[#FCE4EC] to-[#FFF0F5]"
       },
       {
         id: "seccion-cuidado-capilar",
         category: "Cuidado Capilar",
-        badge: "Miel, Proteínas & Brillo Seda 🍯",
+        badge: "NUTRICIÓN, CRECIMIENTO & BRILLO SEDA 🧴",
         title: "Cuidado Capilar",
-        subtitle: "Línea completa Click Hair & Click Body (miel capilar, leche y proteínas, tónico Pelinex, perfumes capilares) y esenciales Atita Hair Care.",
-        accentBg: "bg-amber-50/85",
-        carouselImages: [
+        subtitle: "Línea completa Click Hair & Click Body, Ritual Botánico, Lluvia de Estrellas, Olé Capilar y esenciales para cuidar tu melena.",
+        accentBg: "bg-gradient-to-r from-[#FEF3C7]/65 via-[#FFFDFB] to-[#FCE4EC]/75",
+        brandLogos: [
           {
-            src: "https://clickhair.com.co/cdn/shop/files/Kit_Antifrizz_y_antiesponge.jpg?v=1769448745&width=1800",
-            alt: "Kit Antifrizz y Antiesponge Click Hair"
+            name: "Click Hair & Body",
+            tag: "Miel, Leche & Pelinex",
+            subValue: "Click Hair & Body",
+            image: "https://luegopago.blob.core.windows.net/luegopago-uploads/seller/965/logo-click.jpg.jpeg/f1a23e39-94dd-49ad-92dd-a498eb4c6f81logo-click.jpg.jpeg"
           },
           {
-            src: "https://clickhair.com.co/cdn/shop/files/Kit_sos_reparacion_-_2.png?v=1782434674&width=1080",
-            alt: "Kit SOS Reparación Click Hair"
+            name: "Ritual Botánico",
+            tag: "Belleza Natural",
+            subValue: "Ritual Botánico",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjEILBkWFZlqUtm1tSITZQtw3vHOnQpZVKiGsMY8buVFcmDLDELYiDUc1l&s=10"
           },
           {
-            src: "https://clickhair.com.co/cdn/shop/files/Kit_Brillo_intenso.jpg?v=1769447304&width=1080",
-            alt: "Kit Brillo Intenso Click Hair"
+            name: "Lluvia de Estrellas",
+            tag: "Brillo & Brumas",
+            subValue: "Lluvia de Estrellas",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw69tyQNlRJha8ZK8rkvkcPPC1AqToylVj3o66Bbcwy22dRtj43V4I0gFj&s=10"
           },
           {
-            src: "https://clickhair.com.co/cdn/shop/files/Kit-Aji.jpg?v=1782856780&width=1080",
-            alt: "Kit Ají Crecimiento Click Hair"
+            name: "Olé Capilar",
+            tag: "Óleos & Suavidad",
+            subValue: "Olé Capilar",
+            image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmrKOwmN5UuaIwTV9aFhjATYJ2sm6rpFsj3HZmL1ZTPMH58u4tbaT4059H&s=10"
           }
         ],
         subMenu: [
-          { label: "Todo Cuidado Capilar", type: "capSub", value: "Todas" },
+          { label: "Todo Capilar", type: "capSub", value: "Todas" },
           { label: "🍯 Click Hair & Body", type: "capSub", value: "Click Hair & Body" },
+          { label: "🌿 Ritual Botánico", type: "capSub", value: "Ritual Botánico" },
+          { label: "⭐ Lluvia de Estrellas", type: "capSub", value: "Lluvia de Estrellas" },
+          { label: "✨ Olé Capilar", type: "capSub", value: "Olé Capilar" },
           { label: "🌸 Atita Hair Care", type: "capSub", value: "Atita Hair Care" }
+        ],
+        carouselImages: [
+          { src: "https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/1.jpeg", alt: "Kit Click Hair 1" },
+          { src: "https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/2.jpeg", alt: "Kit Click Hair 2" },
+          { src: "https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/3.jpeg", alt: "Kit Click Hair 3" },
+          { src: "https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/4.jpeg", alt: "Kit Click Hair 4" }
         ]
       },
       {
         id: "seccion-skincare-girly",
         category: "Skin Care Girly",
-        badge: "Rutina Facial & Glow 🫧",
+        badge: "RUTINA FACIAL DULCE & LUMINOSA 🫧",
         title: "Skin Care Girly",
-        subtitle: "Limpieza suave, hidratación profunda y mascarillas divertidas para consentir tu piel con vibra dulce y estética.",
-        accentBg: "bg-pink-50/90",
-        subMenu: [
-          { label: "Todo Skin Care Girly", type: "item", value: "Todas" },
-          { label: "🫧 Espuma Limpiadora", type: "item", value: "skg-espuma" },
-          { label: "💖 Sérum Hidratante", type: "item", value: "skg-serum" },
-          { label: "🍓 Mascarillas Faciales", type: "item", value: "skg-mascarilla" }
-        ]
+        subtitle: "Espumas limpiadoras, sérums hidratantes y mascarillas refrescantes para consentir tu piel cada día.",
+        accentBg: "bg-gradient-to-r from-[#FCE4EC] via-[#EAF3FF]/75 to-[#FFFDFB]"
       },
       {
         id: "seccion-glow-shine-yaja",
         category: "Glow Shine by Yaja",
-        badge: "Colección Especial ✨",
+        badge: "DESTELLOS, BRUMA & GLOW CORPORAL ✨",
         title: "Glow Shine by Yaja",
-        subtitle: "Destellos luminosos, brillos hidratantes y esenciales radiantes diseñados para resaltar tu luz natural.",
-        accentBg: "bg-amber-50/90",
-        subMenu: [
-          { label: "Todo Glow Shine", type: "item", value: "Todas" },
-          { label: "✨ Body Mist Shimmer", type: "item", value: "gsy-body-mist" },
-          { label: "💋 Lip Oil Hidratante", type: "item", value: "gsy-lip-oil" },
-          { label: "🌟 Aceite Iluminador", type: "item", value: "gsy-body-oil" }
-        ]
+        subtitle: "Una marca hecha con mucho amor, lista para empoderar y repartir luz. Productos que cuidan tu piel y te hacen brillar.",
+        accentBg: "bg-gradient-to-r from-[#FEF3C7]/75 via-[#FCE4EC]/75 to-[#FFFDFB]"
       },
       {
         id: "seccion-juguetes-peluches",
         category: "Juguetes / Peluches",
-        badge: "Tiernos & Coleccionables 🧸",
+        badge: "DETALLES TIERNOS & REGALOS 🧸",
         title: "Juguetes / Peluches",
-        subtitle: "Peluches suaves, personajes adorables y detalles coleccionables ideales para regalar o decorar tu espacio.",
-        accentBg: "bg-rose-50/85",
-        subMenu: [
-          { label: "Todos los Peluches", type: "item", value: "Todas" },
-          { label: "🐒 Jorge el Curioso", type: "item", value: "imp-jorge" },
-          { label: "🧸 Osito Coquette", type: "item", value: "jug-osito-coquette" },
-          { label: "🐰 Conejito Orejas Largas", type: "item", value: "jug-conejito-kawaii" }
-        ]
+        subtitle: "Peluches y squishies perfectos para regalar.",
+        accentBg: "bg-gradient-to-r from-[#FADADD]/70 via-[#FFFDFB] to-[#FEF3C7]/60"
       }
     ];
 
-    // Base de datos completa de los productos del catálogo
+    // Catálogo completo de productos de hairclips.atita
     const PRODUCTS = [
-      // ==================== 1. ACCESORIOS: SUBSECCIÓN FIGURITAS DE ACRÍLICO (6) ====================
+      // ==================== 1. ACCESORIOS CAPILARES (12) ====================
       {
-        id: "fig-mini",
-        name: "Mini Figuras",
+        id: "acc-pascal-rapunzel",
+        name: "Pascal de Rapunzel",
         category: "Accesorios Capilares",
-        subSection: "Figuritas de Acrílico",
-        price: 5000,
-        badge: "Mini Clips 🍓",
-        description: "Mini pinzas acrílicas en diseños kawaii (gatitos, fresas, arcoíris, perritos, estrellas y florales) ideales para flequillo.",
-        options: ["Gatitos / Perritos", "Fresas / Frutas", "Arcoíris / Estrellas", "Surtido Pastel"],
-        illustration: "fig-mini"
+        subSection: "Ganchitos en acrílico",
+        price: 14000,
+        badge: "Edición Disney 🦎",
+        description: "Adorable ganchito en acrílico inspirado en Pascal de Rapunzel con acabado brillante y agarre cómodo y firme.",
+        options: ["Verde Esmeralda Brillo"],
+        image: "https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/12.jpeg",
+        illustration: "pascal-rapunzel"
+      },
+      {
+        id: "acc-ganchitos-acrilico",
+        name: "Set Ganchitos en Acrílico Pastel",
+        category: "Accesorios Capilares",
+        subSection: "Ganchitos en acrílico",
+        price: 11000,
+        badge: "Acrílico Brillo ✨",
+        description: "Ganchitos en acrílico resistente y ligero con acabado brillante en tonos pastel y figuras encantadoras para peinados diarios.",
+        options: ["Rosa & Lila Acrílico", "Cielo & Menta Acrílico", "Surtido Pastel"],
+        illustration: "butterfly-clips"
+      },
+      {
+        id: "acc-ganchitos-acetato",
+        name: "Ganchitos en Acetato de Celulosa",
+        category: "Accesorios Capilares",
+        subSection: "Ganchitos en acetato de celulosa",
+        price: 14500,
+        badge: "Acetato de Celulosa 🌿",
+        description: "Ganchitos elaborados en acetato de celulosa de alta resistencia, superficie pulida y vetas orgánicas con agarre cómodo.",
+        options: ["Carey Clásico", "Mármol Crema & Rosa", "Concha Pastel"],
+        illustration: "matte-claw"
       },
       {
         id: "fig-mariposas",
         name: "Mariposas",
         category: "Accesorios Capilares",
-        subSection: "Figuritas de Acrílico",
+        subSection: "Pinzas",
         price: 12000,
         badge: "Mariposas Pastel 🦋",
         description: "Pinza mariposa grande con degradado translúcido efecto acuarela y alas detalladas con agarre firme.",
@@ -1137,7 +1412,7 @@
         id: "fig-abejita",
         name: "Abejita Grande",
         category: "Accesorios Capilares",
-        subSection: "Figuritas de Acrílico",
+        subSection: "Pinzas",
         price: 14000,
         badge: "Bestseller 🐝",
         description: "Pinza grande de abejita en acetato marmolado negro y amarillo con alitas nacaradas translúcidas.",
@@ -1148,7 +1423,7 @@
         id: "fig-vaquita",
         name: "Vaquita",
         category: "Accesorios Capilares",
-        subSection: "Figuritas de Acrílico",
+        subSection: "Pinzas",
         price: 14000,
         badge: "Print Vaquita 🐄",
         description: "Pinza mediana/grande con silueta de vaquita en acetato marmolado blanco y negro con brillo nacarado.",
@@ -1159,7 +1434,7 @@
         id: "fig-animalitos",
         name: "Animalitos",
         category: "Accesorios Capilares",
-        subSection: "Figuritas de Acrílico",
+        subSection: "Pinzas",
         price: 12000,
         badge: "Colección Cute 🐼",
         description: "Pinzas divertidas en acetato con formas de panda, conejito blanco, estrellita, oruga y arcoíris con nubes.",
@@ -1170,12 +1445,23 @@
         id: "fig-perritos",
         name: "Perritos",
         category: "Accesorios Capilares",
-        subSection: "Figuritas de Acrílico",
+        subSection: "Pinzas",
         price: 12000,
         badge: "Pet Lovers 🐶",
         description: "Pinzas en acetato brillante con caritas adorables de perritos (Bulldog, Border Collie, Corgi y Golden).",
         options: ["Corgi Caramelo", "Golden Dorado", "Bulldog Blanco & Negro", "Border Collie"],
         illustration: "fig-perritos"
+      },
+      {
+        id: "acc-banana-clip",
+        name: "Pinza Banana Clásica & Pastel",
+        category: "Accesorios Capilares",
+        subSection: "Bananas",
+        price: 12000,
+        badge: "Recogidos Fáciles 🍌",
+        description: "Broche tipo banana de agarre cómodo y firme para lograr colas altas con volumen sin halar el cabello.",
+        options: ["Carey Clásico", "Crema Pastel", "Negro Mate", "Rosa Suave"],
+        illustration: "matte-claw"
       },
 
       // ==================== 2. SCRUNCHIES (3) ====================
@@ -1196,8 +1482,8 @@
         name: "Scrunchies grandes",
         category: "Scrunchies",
         price: 7000,
-        badge: "Satín XL 🎀",
-        description: "Scrunchie tamaño grande con volumen en satín brillante que no marca ni quiebra el cabello.",
+        badge: "Satín o Seda Belinda 🎀",
+        description: "Scrunchie tamaño grande con volumen disponible en satín brillante o en seda Belinda, suave y delicada para no marcar ni quebrar el cabello.",
         options: ["Rosa Pastel", "Lila", "Azul Cielo", "Fucsia", "Negro", "Palo de Rosa"],
         illustration: "scrunchie-xl"
       },
@@ -1206,8 +1492,8 @@
         name: "Scrunchies medianas",
         category: "Scrunchies",
         price: 5000,
-        badge: "Uso Diario ✨",
-        description: "Scrunchie mediana en satín sedoso, perfecta para coletas, semirecogidos o llevar en la muñeca.",
+        badge: "Satín o Seda Belinda ✨",
+        description: "Scrunchie mediana disponible en satín sedoso o en seda Belinda, perfecta para coletas, semirecogidos o llevar en la muñeca.",
         options: ["Vinotinto", "Champán", "Lila Suave", "Azul Hielo", "Negro"],
         illustration: "scrunchie-md"
       },
@@ -1395,68 +1681,113 @@
         illustration: "vaseline-oil"
       },
 
-      // ==================== 4. ACCESORIOS CAPILARES: CLÁSICOS COQUETTE (5) ====================
+      // ==================== 4. ACCESORIOS CAPILARES: DIADEMAS, GANCHITOS Y MÁS ====================
       {
         id: "acc-flor",
         name: "Pinza Flor Hawaiana Pastel",
         category: "Accesorios Capilares",
-        subSection: "Clásicos Coquette",
+        subSection: "Pinzas",
         price: 14000,
         badge: "Bestseller 🌸",
         description: "Pinza acrílica resistente con acabado brillante y agarre firme ideal para cabello abundante o medio.",
-        options: ["Rosa Bebé", "Crema Vainilla", "Lila Pastel", "Durazno"],
+        options: ["Rosa Bebé", "Blanco Perla", "Lila Pastel", "Durazno"],
         illustration: "flower-clip"
       },
       {
         id: "acc-mono",
-        name: "Moño Coquette Satín Largo",
+        name: "Moño Coquette de Satín",
         category: "Accesorios Capilares",
-        subSection: "Clásicos Coquette",
+        subSection: "Más",
         price: 16000,
-        badge: "Coquette 🎀",
-        description: "Pasador francés con lazo largo en cinta de satín caída suave para peinados románticos.",
-        options: ["Rosa Coquette", "Blanco Perla", "Negro Clásico", "Vinotinto"],
+        badge: "Tendencia 🎀",
+        description: "Lazo largo en cinta de satín sedoso con broche metálico francés que no maltrata ni jala el cabello.",
+        options: ["Rosa Pastel", "Marfil Crema", "Negro Clásico", "Cereza"],
         illustration: "coquette-bow"
       },
       {
-        id: "acc-perlas",
+        id: "acc-diadema",
         name: "Diadema Acolchada con Perlas",
         category: "Accesorios Capilares",
-        subSection: "Clásicos Coquette",
+        subSection: "Diademas",
         price: 22000,
-        badge: "Elegante ✨",
-        description: "Diadema forrada en terciopelo suave decorada con perlas bordadas a mano que no lastima detrás de las orejas.",
-        options: ["Crema Perla", "Rosa Nude", "Champán"],
+        badge: "Edición Dulce 👑",
+        description: "Diadema cómoda forrada en tela suave con perlas delicadas cosidas a mano.",
+        options: ["Crema & Perlas", "Rosa Rubor & Perlas"],
         illustration: "pearl-headband"
       },
       {
-        id: "acc-mariposa",
-        name: "Set x4 Mini Pinzas Mariposa",
+        id: "acc-mariposas-set",
+        name: "Set Ganchitos Mariposas Pastel (x6)",
         category: "Accesorios Capilares",
-        subSection: "Clásicos Coquette",
+        subSection: "Ganchitos",
         price: 12000,
-        badge: "Set x4 🦋",
-        description: "Pack de cuatro mini pinzas mariposa translúcidas con destellos sutiles para flequillo o trenzas.",
-        options: ["Mix Pastel", "Tonos Tierra & Crema"],
+        badge: "Pack x6 🦋",
+        description: "Set de 6 mini ganchitos mariposa en tonos pastel para peinados semi-recogidos o trenzas.",
+        options: ["Mix Pastel", "Tonos Rosa & Lila"],
         illustration: "butterfly-clips"
       },
       {
-        id: "acc-recta",
-        name: "Pinza Rectangular Matte French",
+        id: "acc-pinza-mate",
+        name: "Pinza Rectangular Mate Minimal",
         category: "Accesorios Capilares",
-        subSection: "Clásicos Coquette",
-        price: 15000,
-        badge: "Minimal Chic",
-        description: "Pinza geométrica de acabado mate aterciopelado con resorte metálico reforzado de alta duración.",
-        options: ["Marrón Chocolate", "Rosa Palo", "Beige Arena"],
+        subSection: "Más",
+        price: 13000,
+        badge: "Uso Diario",
+        description: "Acabado soft-touch aterciopelado con resorte de alta resistencia para recoger todo el cabello.",
+        options: ["Nude Arena", "Café Chocolate", "Rosa Viejo"],
         illustration: "matte-claw"
       },
 
-      // ==================== 5. MAQUILLAJE (4) ====================
+      // ==================== 5. MAQUILLAJE (6) ====================
+      {
+        id: "maq-majikal-rubor",
+        name: "Rubor & Tinta Majikal",
+        category: "Maquillaje",
+        subSection: "Majikal",
+        price: 22000,
+        badge: "Majikal ✨",
+        description: "Color natural y luminoso de larga duración con textura ligera fácil de difuminar en mejillas y labios.",
+        options: ["Rosa Dulce", "Durazno Glow", "Cereza Suave"],
+        illustration: "cream-blush"
+      },
+      {
+        id: "maq-majikal-gloss",
+        name: "Brillo Labial Hidratante Majikal",
+        category: "Maquillaje",
+        subSection: "Majikal",
+        price: 18000,
+        badge: "Majikal ✨",
+        description: "Gloss nutritivo con destellos sutiles y acabado espejo sin sensación pegajosa.",
+        options: ["Crystal Rosado", "Nude Miel"],
+        illustration: "lip-gloss"
+      },
+      {
+        id: "maq-prosa-pestañina",
+        name: "Pestañina Prosa 4 en 1",
+        category: "Maquillaje",
+        subSection: "Prosa",
+        price: 24000,
+        badge: "Prosa 👁️",
+        description: "Máscara de pestañas con ingredientes naturales que alarga, da volumen y mantiene el rizo todo el día.",
+        options: ["Tapa Morada (Maxi Volumen)", "Tapa Negra (Profesional Silicón)", "Tapa Rosa (Microfibras)"],
+        illustration: "lip-tint"
+      },
+      {
+        id: "maq-prosa-aceite",
+        name: "Aceite 4 en 1 para Pestañas Prosa",
+        category: "Maquillaje",
+        subSection: "Prosa",
+        price: 20000,
+        badge: "Prosa 🌿",
+        description: "Tratamiento nutritivo con hueso de mamey, sábila, jojoba y germen de trigo para fortalecer pestañas y cejas.",
+        options: ["Presentación Original 15ml"],
+        illustration: "hair-oil"
+      },
       {
         id: "maq-gloss",
         name: "Lip Gloss Hidratante Crystal Shine",
         category: "Maquillaje",
+        subSection: "Atita Glow",
         price: 18000,
         badge: "Efecto Espejo 💋",
         description: "Brillo labial con vitamina E que suaviza los labios al instante con aroma dulce a vainilla fresa.",
@@ -1467,6 +1798,7 @@
         id: "maq-rubor",
         name: "Rubor Cremoso Cheek Dewy",
         category: "Maquillaje",
+        subSection: "Atita Glow",
         price: 24000,
         badge: "Larga Duración",
         description: "Textura cremosa ligera que aporta un rubor saludable y luminoso sin levantar la base.",
@@ -1477,6 +1809,7 @@
         id: "maq-tinta",
         name: "Tinta de Labios Velvet Cherry",
         category: "Maquillaje",
+        subSection: "Atita Glow",
         price: 19000,
         badge: "Intransferible 🍒",
         description: "Pigmento ligero tipo agua-gel que tiñe los labios con acabado natural y resistente por horas.",
@@ -1487,6 +1820,7 @@
         id: "maq-iluminador",
         name: "Iluminador Líquido Pearl Glow",
         category: "Maquillaje",
+        subSection: "Atita Glow",
         price: 26000,
         badge: "Glow Natural ✨",
         description: "Gotas iluminadoras con micropartículas perladas finas para pómulos, arco de ceja y clavícula.",
@@ -1625,6 +1959,7 @@
         badge: "Con Feromonas 🍯",
         description: "Aroma dulce irresistible con feromonas que perfuma, suaviza y protege tu melena durante todo el día.",
         options: ["Presentación Original"],
+        image: "https://palatsi.com.co/wp-content/uploads/2025/10/Diseno_sin_titulo_1_47bb21c9-891f-4b54-a13c-83517bfa579c.jpg",
         illustration: "ch-perfume"
       },
       {
@@ -1770,8 +2105,92 @@
         options: ["Rosa Pastel", "Lila Suave"],
         illustration: "scalp-brush"
       },
+      {
+        id: "rb-elixir-botanico",
+        name: "Elixir Botánico Nutritivo Ritual Botánico",
+        category: "Cuidado Capilar",
+        subSection: "Ritual Botánico",
+        price: 34000,
+        badge: "Ritual Botánico 🌿",
+        description: "Fórmula botánica con extractos naturales que nutre, fortalece y devuelve suavidad sin apelmazar.",
+        options: ["100 ml"],
+        image: "image_cc8742.png",
+        illustration: "hair-oil"
+      },
+      {
+        id: "rb-mascarilla-hierbas",
+        name: "Mascarilla Herbal Reparadora Ritual Botánico",
+        category: "Cuidado Capilar",
+        subSection: "Ritual Botánico",
+        price: 38000,
+        badge: "Belleza Natural 🌿",
+        description: "Tratamiento intensivo de origen botánico para restaurar el brillo y reducir el quiebre.",
+        options: ["250 g"],
+        image: "image_cc8742.png",
+        illustration: "hair-mask"
+      },
+      {
+        id: "lde-serum-estrellas",
+        name: "Sérum Brillo Estelar Lluvia de Estrellas",
+        category: "Cuidado Capilar",
+        subSection: "Lluvia de Estrellas",
+        price: 29000,
+        badge: "Lluvia de Estrellas ⭐",
+        description: "Sérum ligero que aporta brillo espejo inmediato, controla el frizz y deja aroma delicado.",
+        options: ["60 ml"],
+        image: "image_cc875e.png",
+        illustration: "hair-oil"
+      },
+      {
+        id: "lde-bruma-capilar",
+        name: "Bruma Capilar Aromática Lluvia de Estrellas",
+        category: "Cuidado Capilar",
+        subSection: "Lluvia de Estrellas",
+        price: 24000,
+        badge: "Lluvia de Estrellas ⭐",
+        description: "Bruma refrescante para el cabello que neutraliza olores y aporta suavidad al instante.",
+        options: ["120 ml"],
+        image: "image_cc875e.png",
+        illustration: "heat-spray"
+      },
+      {
+        id: "ole-aceite-capilar",
+        name: "Óleo Reparador Olé Capilar",
+        category: "Cuidado Capilar",
+        subSection: "Olé Capilar",
+        price: 32000,
+        badge: "Olé Capilar ✨",
+        description: "Aceite capilar nutritivo que sella puntas, suaviza la hebra y realza el movimiento natural.",
+        options: ["60 ml"],
+        image: "image_cc8763.png",
+        illustration: "hair-oil"
+      },
+      {
+        id: "ole-mascarilla-brillo",
+        name: "Mascarilla Capilar Brillo & Suavidad Olé Capilar",
+        category: "Cuidado Capilar",
+        subSection: "Olé Capilar",
+        price: 36000,
+        badge: "Olé Capilar ✨",
+        description: "Tratamiento capilar nutritivo de Olé Capilar que hidrata profundamente, controla el frizz y deja el cabello sedoso.",
+        options: ["250 g"],
+        image: "image_cc8763.png",
+        illustration: "hair-mask"
+      },
 
-      // ==================== 7. SKIN CARE GIRLY (3) ====================
+      // ==================== 7. SKIN CARE GIRLY (4) ====================
+      {
+        id: "skg-aloe-vera",
+        name: "Gel de Aloe vera",
+        category: "Skin Care Girly",
+        price: 32000,
+        badge: "Hidratación & Calma 🌿",
+        description: "Gel hidratante refrescante con aloe vera de Girly que calma, suaviza e hidrata profundamente la piel sin sensación grasosa.",
+        options: ["Presentación Original"],
+        image: "https://girlymaquillaje.com/wp-content/uploads/2026/10/gel-hidratante-con-aloe-vera-girly-01.webp",
+        imageZoomClass: "scale-[1.75] group-hover:scale-[1.88]",
+        illustration: "skg-serum"
+      },
       {
         id: "skg-espuma",
         name: "Espuma Limpiadora Facial Pink Cloud",
@@ -1870,6 +2289,11 @@
     ];
 
     // Estado global de la aplicación
+    const ADMIN_PASSKEY = 'atita2026';
+    const DEFAULT_PRODUCTS_SNAPSHOT = JSON.parse(JSON.stringify(PRODUCTS));
+    let firestoreDb = null;
+    let isCloudConnected = false;
+
     let cart = [];
     try {
       const savedCart = localStorage.getItem('atita_cart_v4');
@@ -1878,10 +2302,22 @@
       cart = [];
     }
 
+    // Cargar productos personalizados guardados localmente si existen
+    try {
+      const savedCustomProducts = localStorage.getItem('atita_products_cloud_cache_v1');
+      if (savedCustomProducts) {
+        const parsed = JSON.parse(savedCustomProducts);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          PRODUCTS.splice(0, PRODUCTS.length, ...parsed);
+        }
+      }
+    } catch (e) {}
+
     let selectedCategory = 'Todos';
     let selectedAccessoriesSubSection = 'Todas';
     let selectedImportedBrand = 'Todas';
     let selectedCapilarSubSection = 'Todas';
+    let selectedMaquillajeSubSection = 'Todas';
     const selectedSectionItemFilter = {};
     let searchQuery = '';
     const selectedProductVariants = {};
@@ -1904,6 +2340,7 @@
     // Ilustraciones SVG personalizadas acorde a la estética dulce/pastel
     function getProductIllustration(type) {
       const svgs = {
+        "pascal-rapunzel": `<svg viewBox="0 0 120 120" class="w-24 h-24"><path d="M84 74 C98 74, 102 58, 90 54 C82 52, 80 62, 86 64" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round"/><ellipse cx="62" cy="64" rx="22" ry="15" fill="#34D399" stroke="#7E5649" stroke-width="3"/><circle cx="42" cy="54" r="15" fill="#34D399" stroke="#7E5649" stroke-width="3"/><path d="M35 40 L42 30 L49 40 Z" fill="#10B981" stroke="#7E5649" stroke-width="2.5"/><circle cx="38" cy="52" r="5.5" fill="#FFFDFB" stroke="#7E5649" stroke-width="2.5"/><circle cx="38" cy="52" r="2.5" fill="#1F2937"/><path d="M31 60 Q39 65 46 60" fill="none" stroke="#7E5649" stroke-width="2.2" stroke-linecap="round"/><path d="M52 76 L50 86 M70 76 L72 86" stroke="#7E5649" stroke-width="3" stroke-linecap="round"/></svg>`,
         "fig-mini": `<svg viewBox="0 0 120 120" class="w-24 h-24"><path d="M44 46 C44 34, 76 34, 76 46 C76 68, 60 84, 60 84 C60 84, 44 68, 44 46 Z" fill="#FB7185" stroke="#7E5649" stroke-width="3"/><path d="M48 36 L60 42 L72 36 L66 28 L54 28 Z" fill="#34D399" stroke="#7E5649" stroke-width="2.5"/><circle cx="55" cy="52" r="2" fill="#FFFDFB"/><circle cx="65" cy="56" r="2" fill="#FFFDFB"/><circle cx="60" cy="66" r="2" fill="#FFFDFB"/></svg>`,
         "fig-mariposa": `<svg viewBox="0 0 120 120" class="w-24 h-24"><ellipse cx="42" cy="48" rx="18" ry="22" transform="rotate(-15 42 48)" fill="#93C5FD" stroke="#7E5649" stroke-width="3"/><ellipse cx="78" cy="48" rx="18" ry="22" transform="rotate(15 78 48)" fill="#C4B5FD" stroke="#7E5649" stroke-width="3"/><ellipse cx="45" cy="74" rx="13" ry="15" fill="#F9A8D4" stroke="#7E5649" stroke-width="2.5"/><ellipse cx="75" cy="74" rx="13" ry="15" fill="#A5F3FC" stroke="#7E5649" stroke-width="2.5"/><rect x="57" y="36" width="6" height="48" rx="3" fill="#7E5649"/></svg>`,
         "fig-abejita": `<svg viewBox="0 0 120 120" class="w-24 h-24"><ellipse cx="42" cy="46" rx="15" ry="11" transform="rotate(-25 42 46)" fill="#FFFDFB" stroke="#7E5649" stroke-width="2.5"/><ellipse cx="78" cy="46" rx="15" ry="11" transform="rotate(25 78 46)" fill="#FFFDFB" stroke="#7E5649" stroke-width="2.5"/><ellipse cx="60" cy="64" rx="20" ry="25" fill="#FACC15" stroke="#7E5649" stroke-width="3"/><line x1="42" y1="58" x2="78" y2="58" stroke="#1F2937" stroke-width="5"/><line x1="42" y1="70" x2="78" y2="70" stroke="#1F2937" stroke-width="5"/><circle cx="60" cy="36" r="10" fill="#1F2937" stroke="#7E5649" stroke-width="2.5"/></svg>`,
@@ -1968,18 +2405,26 @@
       const selectedIdx = selectedProductVariants[product.id] || 0;
       const activePrice = getActiveProductPrice(product);
       const isSoldOut = product.status === 'soldout' || product.available === false;
+      const activeZoomClass = product.imageZoomClass || 'scale-125 group-hover:scale-[1.34]';
 
       const visualContentHTML = product.image
         ? `<img
              src="${product.image}"
              alt="${product.name}"
              loading="lazy"
-             class="w-full h-full object-cover transition-transform duration-300 ${isSoldOut ? 'opacity-60 grayscale-[35%]' : 'group-hover:scale-105'}"
+             class="w-full h-full object-cover object-center transition-transform duration-300 ${isSoldOut ? 'scale-125 opacity-60 grayscale-[35%]' : activeZoomClass}"
              onerror="this.outerHTML = '<div class=\\'${isSoldOut ? 'opacity-60' : 'group-hover:scale-110 transition-transform duration-300'}\\'>' + getProductIllustration('${product.illustration}') + '</div>';"
            />`
         : `<div class="transition-transform duration-300 ${isSoldOut ? 'opacity-60 grayscale-[25%]' : 'group-hover:scale-110'}">
              ${getProductIllustration(product.illustration)}
            </div>`;
+
+      const brandBadgeHTML = product.subSection
+        ? `<span class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-0.5 rounded-full bg-pastelPink/70 border border-pastelBlush text-[11px] font-bold text-chocoBrown">
+             <span>🏷️</span>
+             <span>${product.subSection}</span>
+           </span>`
+        : '';
 
       const optionsHTML = product.options.length > 1
         ? `<div class="flex flex-wrap gap-1.5 mt-3">
@@ -2031,40 +2476,75 @@
                   ${product.name}
                 </h4>
               </div>
+              ${brandBadgeHTML}
               <p class="text-xs text-chocoBrown/75 mt-1.5 leading-relaxed line-clamp-3">
                 ${product.description}
               </p>
               ${optionsHTML}
             </div>
 
-            <!-- Precio y Botón Agregar a la Bolsa -->
-            <div class="mt-5 pt-3.5 border-t border-pastelPink flex items-center justify-between gap-2">
+            <div class="mt-4 pt-3.5 border-t border-pastelPink flex items-center justify-between gap-2">
               <div>
-                ${product.oldPrice ? `<span class="block text-[11px] text-chocoBrown/50 line-through font-semibold">${formatCOP(product.oldPrice)}</span>` : ''}
-                <span class="font-retro font-extrabold text-lg sm:text-xl ${isSoldOut ? 'text-chocoBrown/55' : 'text-chocoDark'}">
-                  ${formatCOP(activePrice)}
-                </span>
+                ${product.oldPrice ? `<span class="block text-[11px] line-through text-chocoBrown/50 font-semibold">${formatCOP(product.oldPrice)}</span>` : ''}
+                <span class="font-retro font-extrabold text-xl text-chocoDark">${formatCOP(activePrice)}</span>
               </div>
-              ${isSoldOut ? `
-                <button
-                  type="button"
-                  disabled
-                  class="px-4 py-2.5 rounded-full bg-gray-200 text-gray-500 text-xs font-bold cursor-not-allowed flex items-center gap-1.5"
-                >
-                  <span>🚫 Agotado</span>
-                </button>
-              ` : `
-                <button
-                  type="button"
-                  onclick="addToCart('${product.id}')"
-                  class="px-4 py-2.5 rounded-full bg-chocoBrown hover:bg-bubblegum text-creamBg text-xs font-bold shadow-xs hover:shadow-md transition-all active:scale-95 flex items-center gap-1.5 cursor-pointer"
-                >
-                  <span>+ Agregar</span>
-                </button>
-              `}
+
+              <button
+                type="button"
+                onclick="addToCart('${product.id}')"
+                ${isSoldOut ? 'disabled' : ''}
+                class="px-4 py-2.5 rounded-full text-xs font-bold transition-all active:scale-95 ${
+                  isSoldOut
+                    ? 'bg-stone-200 text-stone-500 cursor-not-allowed'
+                    : 'bg-chocoBrown hover:bg-chocoDark text-creamBg shadow-sm hover:shadow-md cursor-pointer'
+                }"
+              >
+                ${isSoldOut ? 'Agotado' : '+ Agregar'}
+              </button>
             </div>
           </div>
         </article>
+      `;
+    }
+
+    // Construye el recuadro de logos interactivos de marcas asociadas a una sección
+    function buildSectionBrandLogosHTML(sec) {
+      if (!sec.brandLogos || sec.brandLogos.length === 0) return '';
+
+      const currentCapSub = selectedCapilarSubSection;
+
+      return `
+        <div class="mt-4 pt-4 border-t border-pastelBlush/70">
+          <span class="block text-[11px] font-extrabold uppercase tracking-wider text-chocoBrown/75 mb-2.5">
+            Marcas en esta línea (toca un logo para filtrar sus productos):
+          </span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            ${sec.brandLogos.map(brandLogo => {
+              const isSelected = sec.category === 'Cuidado Capilar' && currentCapSub === brandLogo.subValue;
+              const brandBadgeClass = isSelected
+                ? 'bg-chocoBrown text-creamBg border-chocoBrown shadow-sm'
+                : 'bg-white/95 text-chocoBrown border-pastelBlush hover:border-chocoBrown';
+              return `
+                <button
+                  type="button"
+                  onclick="setCapilarSubSection('${isSelected ? 'Todas' : brandLogo.subValue}')"
+                  class="group flex items-center gap-2.5 px-3 py-1.5 rounded-full border-2 transition-all cursor-pointer ${brandBadgeClass}"
+                >
+                  <img
+                    src="${brandLogo.image}"
+                    alt="${brandLogo.name}"
+                    class="w-9 h-9 rounded-full object-cover bg-creamBg border border-pastelBlush shrink-0"
+                    onerror="this.style.display='none';"
+                  />
+                  <div class="text-left leading-tight pr-1">
+                    <span class="block text-xs font-extrabold">${brandLogo.name}</span>
+                    <span class="block text-[10px] ${isSelected ? 'text-pastelPink' : 'text-chocoBrown/65'}">${brandLogo.tag}</span>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
       `;
     }
 
@@ -2080,6 +2560,8 @@
           isActive = selectedImportedBrand === item.value;
         } else if (item.type === 'capSub') {
           isActive = selectedCapilarSubSection === item.value;
+        } else if (item.type === 'maqSub') {
+          isActive = selectedMaquillajeSubSection === item.value;
         } else if (item.type === 'item') {
           const currentVal = selectedSectionItemFilter[sec.category] || 'Todas';
           isActive = currentVal === item.value;
@@ -2115,6 +2597,8 @@
         setImportedBrand(value);
       } else if (type === 'capSub') {
         setCapilarSubSection(value);
+      } else if (type === 'maqSub') {
+        setMaquillajeSubSection(value);
       } else if (type === 'item') {
         selectedSectionItemFilter[category] = value;
         renderCatalog();
@@ -2163,44 +2647,175 @@
     }
 
     // Renderizado principal del catálogo filtrado por línea, marca, subsección y buscador
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Mapa de sinónimos y términos relacionados para búsqueda intuitiva
+    const SEARCH_SYNONYMS = {
+      pinza: ['gancho', 'clip', 'broche', 'caiman', 'figurita', 'accesorio'],
+      gancho: ['pinza', 'clip', 'broche', 'accesorio'],
+      clip: ['pinza', 'gancho', 'broche', 'accesorio'],
+      moña: ['scrunchie', 'bamba', 'liga', 'caucho', 'coletero'],
+      bamba: ['scrunchie', 'moña', 'liga'],
+      caucho: ['scrunchie', 'moña', 'liga'],
+      gorro: ['gorrito', 'satin', 'dormir', 'antifrizz'],
+      brillo: ['gloss', 'lip oil', 'aceite labial', 'shimmer', 'iluminador'],
+      gloss: ['brillo', 'lip oil', 'labial'],
+      labial: ['gloss', 'tinta', 'lip', 'lip combo'],
+      rubor: ['blush', 'colorete', 'mejillas'],
+      blush: ['rubor', 'colorete'],
+      pestañina: ['rimel', 'mascara', 'prosa', 'pestanas'],
+      rimel: ['pestañina', 'mascara', 'prosa'],
+      coreano: ['k-beauty', 'skincare', 'medicube', 'biodance', 'althea', 'skin1004', 'parches', 'colageno'],
+      skincare: ['facial', 'espuma', 'serum', 'mascarilla', 'piel', 'coreano'],
+      cabello: ['capilar', 'shampoo', 'champu', 'acondicionador', 'oleo', 'miel', 'click hair'],
+      champu: ['shampoo', 'capilar', 'cabello'],
+      shampoo: ['champu', 'capilar', 'cabello'],
+      aceite: ['oleo', 'oil', 'serum', 'miel', 'vaseline'],
+      oleo: ['aceite', 'oil', 'serum'],
+      peluche: ['muñeco', 'jorge', 'osito', 'conejito', 'juguete', 'regalo'],
+      regalo: ['peluche', 'set', 'kit', 'eos', 'jorge'],
+      dupe: ['dupes', 'economico', 'viral', 'similar'],
+      peine: ['cepillo', 'bambu', 'definidor', 'rizos']
+    };
+
+    // Distancia de Levenshtein para tolerar errores de escritura (ej. "champu", "glos", "kic", "maripza")
+    function levenshteinDistance(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+
+      const matrix = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+
+      for (let i = 1; i <= a.length; i++) {
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j] + 1,
+            matrix[i][j - 1] + 1,
+            matrix[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return matrix[a.length][b.length];
+    }
+
+    // Evalúa relevancia inteligente de un producto frente a la búsqueda del usuario
+    function getProductSearchScore(product, rawQuery) {
+      const cleanQuery = normalizeText(rawQuery);
+      if (!cleanQuery) return 1;
+
+      const nameNorm = normalizeText(product.name);
+      const categoryNorm = normalizeText(product.category);
+      const brandNorm = normalizeText(product.brand || '');
+      const subNorm = normalizeText(product.subSection || '');
+      const descNorm = normalizeText(product.description);
+      const optionsNorm = normalizeText((product.options || []).join(' '));
+      const fullHaystack = `${nameNorm} ${brandNorm} ${subNorm} ${categoryNorm} ${descNorm} ${optionsNorm}`;
+      const haystackWords = fullHaystack.split(' ').filter(Boolean);
+
+      // Coincidencia de frase completa
+      if (nameNorm.includes(cleanQuery)) return 100;
+      if (fullHaystack.includes(cleanQuery)) return 80;
+
+      const queryTokens = cleanQuery.split(' ').filter(Boolean);
+      let totalScore = 0;
+
+      for (const token of queryTokens) {
+        let tokenBest = 0;
+
+        // 1. Coincidencia directa por subcadena en nombre o atributos
+        if (nameNorm.includes(token)) {
+          tokenBest = Math.max(tokenBest, 50);
+        } else if (brandNorm.includes(token) || subNorm.includes(token) || categoryNorm.includes(token)) {
+          tokenBest = Math.max(tokenBest, 40);
+        } else if (fullHaystack.includes(token)) {
+          tokenBest = Math.max(tokenBest, 30);
+        }
+
+        // 2. Coincidencia por sinónimos / palabras relacionadas
+        const synonyms = SEARCH_SYNONYMS[token] || [];
+        for (const syn of synonyms) {
+          const normSyn = normalizeText(syn);
+          if (fullHaystack.includes(normSyn)) {
+            tokenBest = Math.max(tokenBest, 28);
+          }
+        }
+
+        // 3. Coincidencia difusa (fuzzy) tolerando 1 o 2 letras mal escritas
+        if (tokenBest === 0 && token.length >= 3) {
+          const maxAllowedDist = token.length <= 4 ? 1 : 2;
+          for (const word of haystackWords) {
+            if (Math.abs(word.length - token.length) > maxAllowedDist) continue;
+            const dist = levenshteinDistance(token, word);
+            if (dist <= maxAllowedDist) {
+              tokenBest = Math.max(tokenBest, 22 - dist * 5);
+            }
+          }
+        }
+
+        if (tokenBest === 0) {
+          return 0;
+        }
+        totalScore += tokenBest;
+      }
+
+      return totalScore;
+    }
+
     function renderCatalog() {
       const container = document.getElementById('catalog-sections-container');
       const emptyState = document.getElementById('empty-state');
       const resultsCount = document.getElementById('results-count');
       if (!container) return;
 
-      const query = searchQuery.trim().toLowerCase();
+      const hasQuery = searchQuery.trim().length > 0;
 
-      const filteredProducts = PRODUCTS.filter(product => {
-        if (selectedCategory !== 'Todos' && product.category !== selectedCategory) {
-          return false;
-        }
-        if (product.category === 'Accesorios Capilares' && selectedAccessoriesSubSection !== 'Todas' && product.subSection !== selectedAccessoriesSubSection) {
-          return false;
-        }
-        if (product.category === 'Productos Importados' && selectedImportedBrand !== 'Todas' && product.brand !== selectedImportedBrand) {
-          return false;
-        }
-        if (product.category === 'Cuidado Capilar' && selectedCapilarSubSection !== 'Todas' && product.subSection !== selectedCapilarSubSection) {
-          return false;
-        }
-        const activeItemFilter = selectedSectionItemFilter[product.category];
-        if (activeItemFilter && activeItemFilter !== 'Todas' && product.id !== activeItemFilter) {
-          return false;
-        }
-        if (query) {
-          const haystack = [
-            product.name,
-            product.category,
-            product.brand || '',
-            product.subSection || '',
-            product.description,
-            ...product.options
-          ].join(' ').toLowerCase();
-          return haystack.includes(query);
-        }
-        return true;
-      });
+      const scoredProducts = PRODUCTS
+        .map(product => ({
+          product,
+          score: getProductSearchScore(product, searchQuery)
+        }))
+        .filter(({ product, score }) => {
+          if (score <= 0) return false;
+          // Si hay búsqueda activa en 'Todos', busca en todo el catálogo sin bloquearse por subfiltros
+          if (selectedCategory !== 'Todos' && product.category !== selectedCategory) {
+            return false;
+          }
+          if (!hasQuery) {
+            if (product.category === 'Accesorios Capilares' && selectedAccessoriesSubSection !== 'Todas' && product.subSection !== selectedAccessoriesSubSection) {
+              return false;
+            }
+            if (product.category === 'Productos Importados' && selectedImportedBrand !== 'Todas' && product.brand !== selectedImportedBrand) {
+              return false;
+            }
+            if (product.category === 'Cuidado Capilar' && selectedCapilarSubSection !== 'Todas' && product.subSection !== selectedCapilarSubSection) {
+              return false;
+            }
+            if (product.category === 'Maquillaje' && selectedMaquillajeSubSection !== 'Todas' && product.subSection !== selectedMaquillajeSubSection) {
+              return false;
+            }
+            const activeItemFilter = selectedSectionItemFilter[product.category];
+            if (activeItemFilter && activeItemFilter !== 'Todas' && product.id !== activeItemFilter) {
+              return false;
+            }
+          }
+          return true;
+        });
+
+      if (hasQuery) {
+        scoredProducts.sort((a, b) => b.score - a.score);
+      }
+
+      const filteredProducts = scoredProducts.map(entry => entry.product);
 
       const activeSections = SECTIONS_META.filter(sec =>
         filteredProducts.some(p => p.category === sec.category)
@@ -2223,107 +2838,218 @@
         const showSectionCarousel = sec.category === 'Cuidado Capilar'
           ? selectedCapilarSubSection === 'Click Hair & Body'
           : Boolean(sec.carouselImages && sec.carouselImages.length > 0);
-        const sectionCarouselHTML = showSectionCarousel ? buildSectionCarouselHTML(sec) : '';
+
         const sectionHeaderHTML = `
-          <div class="${sec.accentBg} border-2 border-pastelBlush rounded-3xl p-6 sm:p-8 mb-8">
+          <div class="${sec.accentBg} rounded-[2.25rem] border-2 border-pastelBlush p-6 sm:p-8 mb-8 shadow-2xs">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div class="flex-1">
-                <span class="inline-block bg-white border border-pastelBlush text-bubblegum text-[11px] font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full mb-2">
-                  ${sec.badge}
-                </span>
-                <h3 class="font-retro font-extrabold text-2xl sm:text-4xl text-chocoBrown mb-2">
+              <div class="flex-1 min-w-0">
+                ${sec.badge ? `
+                  <span class="inline-block bg-white/95 border border-pastelBlush text-bubblegumDark text-[11px] font-extrabold uppercase tracking-[0.16em] px-3.5 py-1 rounded-full mb-3 shadow-2xs">
+                    ${sec.badge}
+                  </span>
+                ` : ''}
+                <h3 class="font-retro font-extrabold text-2xl sm:text-4xl text-chocoBrown tracking-tight mb-2">
                   ${sec.title}
                 </h3>
-                <p class="text-xs sm:text-sm text-chocoBrown/80 max-w-2xl">
+                <p class="text-xs sm:text-sm text-chocoBrown/80 max-w-2xl leading-relaxed">
                   ${sec.subtitle}
                 </p>
+                ${buildSectionBrandLogosHTML(sec)}
                 ${buildSectionBottomMenuHTML(sec)}
               </div>
-              ${sectionCarouselHTML}
+              ${showSectionCarousel ? buildSectionCarouselHTML(sec) : ''}
             </div>
           </div>
         `;
 
-        // Si es Accesorios Capilares, subdividir visualmente entre "Figuritas de Acrílico" y "Clásicos Coquette"
+        // Si es Accesorios Capilares, subdividir visualmente en Pinzas, Ganchitos, Ganchitos en acrílico, Ganchitos en acetato de celulosa, Diademas, Bananas y Más
         if (sec.category === 'Accesorios Capilares') {
-          const figuritasItems = sectionItems.filter(p => p.subSection === 'Figuritas de Acrílico');
-          const classicAccItems = sectionItems.filter(p => p.subSection !== 'Figuritas de Acrílico');
+          const accGroups = [
+            {
+              sub: 'Pinzas',
+              icon: '🦋',
+              title: 'Pinzas',
+              desc: 'Pinzas de figuritas de acrílico (abejita, mariposas, vaquita, animalitos, perritos) y flor hawaiana'
+            },
+            {
+              sub: 'Ganchitos',
+              icon: '🍓',
+              title: 'Ganchitos',
+              desc: 'Mini figuras y sets de ganchitos pastel para flequillo, trenzas y semirecogidos'
+            },
+            {
+              sub: 'Ganchitos en acrílico',
+              icon: '✨',
+              title: 'Ganchitos en acrílico',
+              desc: 'Ganchitos ligeros y brillantes en acrílico en tonos dulces y diseños versátiles'
+            },
+            {
+              sub: 'Ganchitos en acetato de celulosa',
+              icon: '🌿',
+              title: 'Ganchitos en acetato de celulosa',
+              desc: 'Acabado orgánico y resistente en acetato de celulosa para sostener con firmeza y estilo'
+            },
+            {
+              sub: 'Diademas',
+              icon: '👑',
+              title: 'Diademas',
+              desc: 'Diademas acolchadas y detalles delicados con perlas'
+            },
+            {
+              sub: 'Bananas',
+              icon: '🍌',
+              title: 'Bananas',
+              desc: 'Broches tipo banana para colas altas con volumen y agarre firme'
+            },
+            {
+              sub: 'Más',
+              icon: '🎀',
+              title: 'Más',
+              desc: 'Moños coquette de satín, pinzas mate y complementos adicionales'
+            }
+          ];
+
+          const groupsHTML = accGroups
+            .map(grp => {
+              const items = sectionItems.filter(p => p.subSection === grp.sub);
+              if (items.length === 0) return '';
+              return `
+                <div class="mb-10 last:mb-0">
+                  <div class="flex items-center gap-3 mb-5 px-2">
+                    <span class="text-2xl">${grp.icon}</span>
+                    <div>
+                      <h4 class="font-retro font-bold text-xl text-chocoBrown">${grp.title}</h4>
+                      <p class="text-xs text-chocoBrown/70">${grp.desc}</p>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${items.map(buildProductCardHTML).join('')}
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
 
           return `
             <section id="${sec.id}" class="scroll-mt-24">
               ${sectionHeaderHTML}
-
-              ${figuritasItems.length > 0 ? `
-                <div class="mb-10">
-                  <div class="flex items-center gap-3 mb-5 px-2">
-                    <span class="text-2xl">🐝</span>
-                    <div>
-                      <h4 class="font-retro font-bold text-xl text-chocoBrown">Figuritas de Acrílico</h4>
-                      <p class="text-xs text-chocoBrown/70">Pinzas acrílicas con formas de animalitos, mariposas, abejita, vaquita, perritos y mini figuras</p>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    ${figuritasItems.map(buildProductCardHTML).join('')}
-                  </div>
-                </div>
-              ` : ''}
-
-              ${classicAccItems.length > 0 ? `
-                <div class="mt-6">
-                  <div class="flex items-center gap-3 mb-5 px-2">
-                    <span class="text-2xl">🎀</span>
-                    <div>
-                      <h4 class="font-retro font-bold text-xl text-chocoBrown">Pinzas Florales, Moños & Diademas Coquette</h4>
-                      <p class="text-xs text-chocoBrown/70">Diseños románticos, perlas y acabado matte</p>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    ${classicAccItems.map(buildProductCardHTML).join('')}
-                  </div>
-                </div>
-              ` : ''}
+              ${groupsHTML}
             </section>
           `;
         }
 
-        // Si es Cuidado Capilar, subdividir visualmente entre "Click Hair & Body" y "Atita Hair Care"
+        // Si es Cuidado Capilar, subdividir visualmente por marca
         if (sec.category === 'Cuidado Capilar') {
-          const clickHairItems = sectionItems.filter(p => p.subSection === 'Click Hair & Body');
-          const atitaCapilarItems = sectionItems.filter(p => p.subSection !== 'Click Hair & Body');
+          const capGroups = [
+            {
+              sub: 'Click Hair & Body',
+              icon: '🍯',
+              title: 'Click Hair & Click Body',
+              desc: 'Miel capilar, línea de leche y proteínas, tónico Pelinex, perfumes capilares y cuidado corporal'
+            },
+            {
+              sub: 'Ritual Botánico',
+              icon: '🌿',
+              title: 'Ritual Botánico — Belleza Natural',
+              desc: 'Fórmulas botánicas y extractos naturales para nutrir y restaurar el cabello'
+            },
+            {
+              sub: 'Lluvia de Estrellas',
+              icon: '⭐',
+              title: 'Lluvia de Estrellas',
+              desc: 'Sérums y brumas capilares con brillo y aromas suaves'
+            },
+            {
+              sub: 'Olé Capilar',
+              icon: '✨',
+              title: 'Olé Capilar',
+              desc: 'Óleos y mascarillas enfocadas en suavidad, puntas y brillo'
+            },
+            {
+              sub: 'Atita Hair Care',
+              icon: '🌸',
+              title: 'Esenciales Atita Hair Care',
+              desc: 'Óleos, mascarillas nutritivas, termoprotectores y masajeadores'
+            }
+          ];
+
+          const groupsHTML = capGroups
+            .map(grp => {
+              const items = sectionItems.filter(p => p.subSection === grp.sub);
+              if (items.length === 0) return '';
+              return `
+                <div class="mb-10 last:mb-0">
+                  <div class="flex items-center gap-3 mb-5 px-2">
+                    <span class="text-2xl">${grp.icon}</span>
+                    <div>
+                      <h4 class="font-retro font-bold text-xl text-chocoBrown">${grp.title}</h4>
+                      <p class="text-xs text-chocoBrown/70">${grp.desc}</p>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${items.map(buildProductCardHTML).join('')}
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
 
           return `
             <section id="${sec.id}" class="scroll-mt-24">
               ${sectionHeaderHTML}
+              ${groupsHTML}
+            </section>
+          `;
+        }
 
-              ${clickHairItems.length > 0 ? `
-                <div class="mb-10">
+        // Si es Maquillaje, subdividir visualmente entre Majikal, Prosa y Atita Glow
+        if (sec.category === 'Maquillaje') {
+          const maqGroups = [
+            {
+              sub: 'Majikal',
+              icon: '✨',
+              title: 'Majikal',
+              desc: 'Rubores, tintas y brillos con acabado luminoso y natural'
+            },
+            {
+              sub: 'Prosa',
+              icon: '👁️',
+              title: 'Prosa',
+              desc: 'Pestañinas 4 en 1 y aceites naturales para fortalecer pestañas y cejas'
+            },
+            {
+              sub: 'Atita Glow',
+              icon: '💄',
+              title: 'Esenciales Maquillaje',
+              desc: 'Lip gloss efecto espejo, rubores cremosos, tintas e iluminadores líquidos'
+            }
+          ];
+
+          const groupsHTML = maqGroups
+            .map(grp => {
+              const items = sectionItems.filter(p => p.subSection === grp.sub);
+              if (items.length === 0) return '';
+              return `
+                <div class="mb-10 last:mb-0">
                   <div class="flex items-center gap-3 mb-5 px-2">
-                    <span class="text-2xl">🍯</span>
+                    <span class="text-2xl">${grp.icon}</span>
                     <div>
-                      <h4 class="font-retro font-bold text-xl text-chocoBrown">Click Hair & Click Body</h4>
-                      <p class="text-xs text-chocoBrown/70">Miel capilar, línea de leche y proteínas, tónico Pelinex, perfumes capilares y cuidado corporal</p>
+                      <h4 class="font-retro font-bold text-xl text-chocoBrown">${grp.title}</h4>
+                      <p class="text-xs text-chocoBrown/70">${grp.desc}</p>
                     </div>
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    ${clickHairItems.map(buildProductCardHTML).join('')}
+                    ${items.map(buildProductCardHTML).join('')}
                   </div>
                 </div>
-              ` : ''}
+              `;
+            })
+            .join('');
 
-              ${atitaCapilarItems.length > 0 ? `
-                <div class="mt-6">
-                  <div class="flex items-center gap-3 mb-5 px-2">
-                    <span class="text-2xl">🌸</span>
-                    <div>
-                      <h4 class="font-retro font-bold text-xl text-chocoBrown">Esenciales Atita Hair Care</h4>
-                      <p class="text-xs text-chocoBrown/70">Óleos, mascarillas nutritivas, termoprotectores y masajeadores</p>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                    ${atitaCapilarItems.map(buildProductCardHTML).join('')}
-                  </div>
-                </div>
-              ` : ''}
+          return `
+            <section id="${sec.id}" class="scroll-mt-24">
+              ${sectionHeaderHTML}
+              ${groupsHTML}
             </section>
           `;
         }
@@ -2359,16 +3085,6 @@
         btn.classList.toggle('border-pastelBlush', !isActive);
       });
 
-      const accBar = document.getElementById('accessories-sub-bar');
-      if (accBar) {
-        accBar.style.display = (cat === 'Todos' || cat === 'Accesorios Capilares') ? 'flex' : 'none';
-      }
-
-      const brandBar = document.getElementById('imported-brand-bar');
-      if (brandBar) {
-        brandBar.style.display = (cat === 'Todos' || cat === 'Productos Importados') ? 'flex' : 'none';
-      }
-
       renderCatalog();
     }
 
@@ -2381,39 +3097,105 @@
       }
     }
 
-    // Filtrar subsección de Accesorios (Figuritas de Acrílico vs Clásicos Coquette)
+    // Navegar directamente a los productos de Click Hair al hacer clic en su logo
+    function goToClickHairProducts() {
+      selectedCapilarSubSection = 'Click Hair & Body';
+      setCategory('Cuidado Capilar');
+      const sectionEl = document.getElementById('seccion-cuidado-capilar') || document.getElementById('catalogo-principal');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Navegar directamente a los productos de Ritual Botánico al hacer clic en su logo
+    function goToRitualBotanicoProducts() {
+      selectedCapilarSubSection = 'Ritual Botánico';
+      setCategory('Cuidado Capilar');
+      const sectionEl = document.getElementById('seccion-cuidado-capilar') || document.getElementById('catalogo-principal');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Navegar directamente a los productos de Lluvia de Estrellas al hacer clic en su logo
+    function goToLluviaDeEstrellasProducts() {
+      selectedCapilarSubSection = 'Lluvia de Estrellas';
+      setCategory('Cuidado Capilar');
+      const sectionEl = document.getElementById('seccion-cuidado-capilar') || document.getElementById('catalogo-principal');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Navegar directamente a los productos de Olé Capilar al hacer clic en su logo
+    function goToOleCapilarProducts() {
+      selectedCapilarSubSection = 'Olé Capilar';
+      setCategory('Cuidado Capilar');
+      const sectionEl = document.getElementById('seccion-cuidado-capilar') || document.getElementById('catalogo-principal');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Navegar directamente a los productos de Skin Care Girly al hacer clic en su logo
+    function goToSkinCareGirlyProducts() {
+      setCategory('Skin Care Girly');
+      const sectionEl = document.getElementById('seccion-skincare-girly') || document.getElementById('catalogo-principal');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Navegar directamente a la subsección Prosa dentro de Maquillaje al hacer clic en su logo
+    function goToProsaProducts() {
+      selectedMaquillajeSubSection = 'Prosa';
+      setCategory('Maquillaje');
+      const sectionEl = document.getElementById('seccion-maquillaje') || document.getElementById('catalogo-principal');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Navegar directamente a los productos de Glow Shine by Yaja al hacer clic en su logo
+    function goToGlowShineProducts() {
+      setCategory('Glow Shine by Yaja');
+      const sectionEl = document.getElementById('seccion-glow-shine-yaja') || document.getElementById('catalogo-principal');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Navegar directamente a la subsección Majikal dentro de Maquillaje al hacer clic en su logo
+    function goToMajikalProducts() {
+      selectedMaquillajeSubSection = 'Majikal';
+      setCategory('Maquillaje');
+      const sectionEl = document.getElementById('seccion-maquillaje') || document.getElementById('catalogo-principal');
+      if (sectionEl) {
+        sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Filtrar subsección de Accesorios (Pinzas, Ganchitos, Ganchitos en acrílico, Ganchitos en acetato de celulosa, Diademas, Bananas, Más)
     function setAccessoriesSubSection(sub) {
       selectedAccessoriesSubSection = sub;
-      document.querySelectorAll('.accsub-pill').forEach(btn => {
-        const isActive = btn.dataset.accsub === sub;
-        btn.classList.toggle('bg-chocoBrown', isActive);
-        btn.classList.toggle('text-creamBg', isActive);
-        btn.classList.toggle('border-chocoBrown', isActive);
-        btn.classList.toggle('bg-white', !isActive);
-        btn.classList.toggle('text-chocoBrown', !isActive);
-        btn.classList.toggle('border-pastelBlush', !isActive);
-      });
       renderCatalog();
     }
 
     // Filtrar marca dentro de Productos Importados
     function setImportedBrand(brand) {
       selectedImportedBrand = brand;
-      document.querySelectorAll('.brand-pill').forEach(btn => {
-        const isActive = btn.dataset.brand === brand;
-        btn.classList.toggle('bg-chocoBrown', isActive);
-        btn.classList.toggle('text-creamBg', isActive);
-        btn.classList.toggle('border-chocoBrown', isActive);
-        btn.classList.toggle('bg-white', !isActive);
-        btn.classList.toggle('text-chocoBrown', !isActive);
-        btn.classList.toggle('border-pastelBlush', !isActive);
-      });
       renderCatalog();
     }
 
     // Filtrar subsección dentro de Cuidado Capilar (Click Hair & Body vs Atita Hair Care)
     function setCapilarSubSection(sub) {
       selectedCapilarSubSection = sub;
+      renderCatalog();
+    }
+
+    // Filtrar subsección dentro de Maquillaje (Majikal, Prosa, Atita Glow)
+    function setMaquillajeSubSection(sub) {
+      selectedMaquillajeSubSection = sub;
       renderCatalog();
     }
 
@@ -2480,7 +3262,7 @@
 
       saveCart();
       updateCartUI();
-      showToast(`Agregaste "${product.name}" a tu bolsa`);
+      showToast(`Agregaste "${product.name}" a tu carrito`);
     }
 
     // Cambiar cantidad de un producto dentro de la bolsa
@@ -2533,7 +3315,94 @@
       if (clearBtn) clearBtn.classList.add('hidden');
       if (headerSearchInput) headerSearchInput.value = '';
       if (headerClearBtn) headerClearBtn.classList.add('hidden');
+      hideSearchSuggestions();
       renderCatalog();
+    }
+
+    function hideSearchSuggestions() {
+      const mainBox = document.getElementById('main-search-suggestions');
+      const headerBox = document.getElementById('header-search-suggestions');
+      if (mainBox) mainBox.classList.add('hidden');
+      if (headerBox) headerBox.classList.add('hidden');
+    }
+
+    function applyQuickSearch(term) {
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const headerSearchInput = document.getElementById('header-search-input');
+      const headerClearBtn = document.getElementById('header-clear-search-btn');
+
+      searchQuery = term;
+      if (searchInput) searchInput.value = term;
+      if (headerSearchInput) headerSearchInput.value = term;
+      if (clearBtn) clearBtn.classList.remove('hidden');
+      if (headerClearBtn) headerClearBtn.classList.remove('hidden');
+
+      setCategory('Todos');
+      hideSearchSuggestions();
+    }
+
+    function selectSuggestedProduct(productId, productName) {
+      const searchInput = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const headerSearchInput = document.getElementById('header-search-input');
+      const headerClearBtn = document.getElementById('header-clear-search-btn');
+
+      searchQuery = productName;
+      if (searchInput) searchInput.value = productName;
+      if (headerSearchInput) headerSearchInput.value = productName;
+      if (clearBtn) clearBtn.classList.remove('hidden');
+      if (headerClearBtn) headerClearBtn.classList.remove('hidden');
+
+      setCategory('Todos');
+      hideSearchSuggestions();
+
+      const catalogEl = document.getElementById('catalogo-principal');
+      if (catalogEl) {
+        catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderSearchSuggestions(query) {
+      const mainBox = document.getElementById('main-search-suggestions');
+      const headerBox = document.getElementById('header-search-suggestions');
+      const trimmed = query.trim();
+
+      if (!trimmed) {
+        hideSearchSuggestions();
+        return;
+      }
+
+      const topMatches = PRODUCTS
+        .map(product => ({ product, score: getProductSearchScore(product, trimmed) }))
+        .filter(item => item.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 5);
+
+      const contentHTML = topMatches.length === 0
+        ? `<div class="px-4 py-3 text-xs text-chocoBrown/75">Sin sugerencias exactas para "<strong>${trimmed}</strong>". Prueba con <em>miel, gloss, pinzas o coreano</em>.</div>`
+        : topMatches.map(({ product }) => `
+            <button
+              type="button"
+              onclick="selectSuggestedProduct('${product.id}', '${product.name.replace(/'/g, "\\'")}')"
+              class="w-full px-4 py-2.5 text-left hover:bg-pastelPink/55 flex items-center justify-between gap-3 border-b border-pastelPink/60 last:border-b-0 transition-colors cursor-pointer"
+            >
+              <div class="min-w-0">
+                <span class="block text-xs font-extrabold text-chocoBrown truncate">${product.name}</span>
+                <span class="block text-[11px] text-chocoBrown/65 truncate">${product.category}${product.subSection ? ' • ' + product.subSection : ''}</span>
+              </div>
+              <span class="text-xs font-extrabold text-bubblegumDark shrink-0">${formatCOP(getActiveProductPrice(product))}</span>
+            </button>
+          `).join('');
+
+      if (mainBox) {
+        mainBox.innerHTML = contentHTML;
+        mainBox.classList.remove('hidden');
+      }
+      if (headerBox) {
+        headerBox.innerHTML = contentHTML;
+        headerBox.classList.remove('hidden');
+      }
     }
 
     // Restablecer todos los filtros activos
@@ -2541,6 +3410,7 @@
       selectedAccessoriesSubSection = 'Todas';
       selectedImportedBrand = 'Todas';
       selectedCapilarSubSection = 'Todas';
+      selectedMaquillajeSubSection = 'Todas';
       Object.keys(selectedSectionItemFilter).forEach(k => delete selectedSectionItemFilter[k]);
       setAccessoriesSubSection('Todas');
       setImportedBrand('Todas');
@@ -2569,7 +3439,7 @@
         itemsContainer.innerHTML = `
           <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
             <div class="text-5xl mb-3">🎀</div>
-            <h4 class="font-retro font-bold text-lg text-chocoBrown mb-1">Tu bolsa está vacía</h4>
+            <h4 class="font-retro font-bold text-lg text-chocoBrown mb-1">Tu carrito está vacío</h4>
             <p class="text-xs text-chocoBrown/70 mb-5">Agrega tus accesorios favoritos, productos importados, maquillaje o cuidado capilar.</p>
             <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-full bg-chocoBrown text-creamBg text-xs font-bold hover:bg-chocoDark transition-colors cursor-pointer">
               Explorar productos
@@ -2755,6 +3625,7 @@
         if (clearBtn) clearBtn.classList.toggle('hidden', !hasText);
         if (headerClearBtn) headerClearBtn.classList.toggle('hidden', !hasText);
 
+        renderSearchSuggestions(value);
         renderCatalog();
       }
 
@@ -2762,25 +3633,423 @@
         searchInput.addEventListener('input', (e) => {
           syncSearchInputs(e.target.value, 'main');
         });
+        searchInput.addEventListener('focus', (e) => {
+          if (e.target.value.trim()) renderSearchSuggestions(e.target.value);
+        });
       }
 
       if (headerSearchInput) {
         headerSearchInput.addEventListener('input', (e) => {
           syncSearchInputs(e.target.value, 'header');
         });
+        headerSearchInput.addEventListener('focus', (e) => {
+          if (e.target.value.trim()) renderSearchSuggestions(e.target.value);
+        });
         headerSearchInput.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
+            hideSearchSuggestions();
             const catalogEl = document.getElementById('catalogo-principal');
             if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
           }
         });
       }
 
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#search-input') && !e.target.closest('#main-search-suggestions') && !e.target.closest('#header-search-input') && !e.target.closest('#header-search-suggestions')) {
+          hideSearchSuggestions();
+        }
+      });
+
       renderCatalog();
       updateCartUI();
       restartHeroAutoplay();
       restartClickHairAutoplay();
+      initFirebaseFromStorage();
     });
+
+    // =========================================================================
+    // MÓDULO ADMINISTRATIVO INTEGRADO CON FIREBASE FIRESTORE + RESPALDO LOCAL
+    // =========================================================================
+    function initFirebaseFromStorage() {
+      try {
+        const rawCfg = localStorage.getItem('atita_firebase_config_v1');
+        if (!rawCfg) return;
+        const cfg = JSON.parse(rawCfg);
+        connectFirebaseApp(cfg);
+      } catch (e) {}
+    }
+
+    function connectFirebaseApp(cfg) {
+      if (!cfg || !cfg.projectId || typeof firebase === 'undefined') return;
+      try {
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+        firestoreDb = firebase.firestore(app);
+        isCloudConnected = true;
+
+        const badge = document.getElementById('cloud-status-badge');
+        if (badge) {
+          badge.textContent = '🔥 Conectado a Firebase en vivo';
+          badge.classList.add('text-emerald-700');
+        }
+
+        // Escucha en tiempo real de la colección 'productos_atita'
+        firestoreDb.collection('productos_atita').onSnapshot((snapshot) => {
+          if (snapshot.empty) return;
+          const cloudItems = [];
+          snapshot.forEach(doc => {
+            cloudItems.push({ id: doc.id, ...doc.data() });
+          });
+          if (cloudItems.length > 0) {
+            PRODUCTS.splice(0, PRODUCTS.length, ...cloudItems);
+            localStorage.setItem('atita_products_cloud_cache_v1', JSON.stringify(PRODUCTS));
+            renderCatalog();
+            renderAdminProductList();
+          }
+        });
+      } catch (err) {
+        console.error('Error conectando Firebase:', err);
+      }
+    }
+
+    function toggleFirebaseConfigBox() {
+      const box = document.getElementById('firebase-config-box');
+      if (!box) return;
+      box.classList.toggle('hidden');
+      const textarea = document.getElementById('firebase-config-textarea');
+      const saved = localStorage.getItem('atita_firebase_config_v1');
+      if (textarea && saved && !textarea.value) {
+        textarea.value = saved;
+      }
+    }
+
+    function saveFirebaseConfig() {
+      const textarea = document.getElementById('firebase-config-textarea');
+      if (!textarea) return;
+      try {
+        const parsed = JSON.parse(textarea.value.trim());
+        localStorage.setItem('atita_firebase_config_v1', JSON.stringify(parsed));
+        connectFirebaseApp(parsed);
+        showToast('🔥 Firebase conectado correctamente');
+        toggleFirebaseConfigBox();
+      } catch (e) {
+        showToast('⚠️ El formato JSON de Firebase no es válido');
+      }
+    }
+
+    async function syncBaseCatalogToCloud() {
+      if (!firestoreDb) {
+        showToast('⚠️ Primero pega y guarda tu configuración de Firebase');
+        return;
+      }
+      try {
+        const batch = firestoreDb.batch();
+        PRODUCTS.forEach(prod => {
+          const ref = firestoreDb.collection('productos_atita').doc(prod.id);
+          batch.set(ref, prod);
+        });
+        await batch.commit();
+        showToast('☁️ Todo el catálogo se sincronizó con Firebase');
+      } catch (err) {
+        showToast('⚠️ Error al subir a Firebase. Revisa tus reglas de Firestore.');
+      }
+    }
+
+    function openAdminAuthModal() {
+      const modal = document.getElementById('admin-auth-modal');
+      const input = document.getElementById('admin-password-input');
+      const err = document.getElementById('admin-auth-error');
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => input && input.focus(), 60);
+    }
+
+    function closeAdminAuthModal() {
+      const modal = document.getElementById('admin-auth-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function verifyAdminPassword() {
+      const input = document.getElementById('admin-password-input');
+      const err = document.getElementById('admin-auth-error');
+      if (!input) return;
+      if (input.value.trim() === ADMIN_PASSKEY) {
+        closeAdminAuthModal();
+        openAdminPanel();
+      } else if (err) {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function openAdminPanel() {
+      const modal = document.getElementById('admin-panel-modal');
+      if (modal) modal.classList.remove('hidden');
+      renderAdminProductList();
+    }
+
+    function closeAdminPanel() {
+      const modal = document.getElementById('admin-panel-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function normalizeGitHubRawUrl(url) {
+      if (!url) return '';
+      if (url.includes('github.com/') && url.includes('/blob/')) {
+        return url
+          .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+          .replace('/blob/', '/');
+      }
+      return url;
+    }
+
+    function updateAdminImagePreview() {
+      const input = document.getElementById('admin-prod-image');
+      const preview = document.getElementById('admin-img-preview');
+      const placeholder = document.getElementById('admin-img-placeholder');
+      const warning = document.getElementById('admin-blob-warning');
+      if (!input || !preview || !placeholder) return;
+
+      const rawVal = input.value.trim();
+      if (warning) {
+        warning.classList.toggle('hidden', !rawVal.includes('/blob/'));
+      }
+      const fixedUrl = normalizeGitHubRawUrl(rawVal);
+
+      if (fixedUrl) {
+        preview.src = fixedUrl;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const input = document.getElementById('admin-prod-image');
+        if (input) {
+          input.value = e.target.result;
+          updateAdminImagePreview();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openNewAdminProductForm() {
+      document.getElementById('admin-editor-title').textContent = '✨ Agregar nuevo producto';
+      document.getElementById('admin-edit-id').value = '';
+      document.getElementById('admin-prod-name').value = '';
+      document.getElementById('admin-prod-price').value = '';
+      document.getElementById('admin-prod-category').value = 'Accesorios Capilares';
+      document.getElementById('admin-prod-sub').value = '';
+      document.getElementById('admin-prod-status').value = 'available';
+      document.getElementById('admin-prod-badge').value = 'Nuevo ✨';
+      document.getElementById('admin-prod-options').value = 'Presentación Original';
+      document.getElementById('admin-prod-image').value = '';
+      document.getElementById('admin-prod-desc').value = '';
+      updateAdminImagePreview();
+      document.getElementById('admin-product-editor').classList.remove('hidden');
+    }
+
+    function editAdminProduct(prodId) {
+      const prod = PRODUCTS.find(p => p.id === prodId);
+      if (!prod) return;
+      document.getElementById('admin-editor-title').textContent = `✏️ Editando: ${prod.name}`;
+      document.getElementById('admin-edit-id').value = prod.id;
+      document.getElementById('admin-prod-name').value = prod.name || '';
+      document.getElementById('admin-prod-price').value = prod.price || 0;
+      document.getElementById('admin-prod-category').value = prod.category || 'Accesorios Capilares';
+      document.getElementById('admin-prod-sub').value = prod.subSection || prod.brand || '';
+      document.getElementById('admin-prod-status').value = (prod.status === 'soldout' || prod.available === false) ? 'soldout' : 'available';
+      document.getElementById('admin-prod-badge').value = prod.badge || 'Favorito ✨';
+      document.getElementById('admin-prod-options').value = (prod.options || ['Único']).join(', ');
+      document.getElementById('admin-prod-image').value = prod.image || '';
+      document.getElementById('admin-prod-desc').value = prod.description || '';
+      updateAdminImagePreview();
+      document.getElementById('admin-product-editor').classList.remove('hidden');
+    }
+
+    function closeAdminProductEditor() {
+      document.getElementById('admin-product-editor').classList.add('hidden');
+    }
+
+    async function saveAdminProduct() {
+      const editId = document.getElementById('admin-edit-id').value.trim();
+      const name = document.getElementById('admin-prod-name').value.trim();
+      const price = Number(document.getElementById('admin-prod-price').value) || 0;
+      const category = document.getElementById('admin-prod-category').value;
+      const subVal = document.getElementById('admin-prod-sub').value.trim();
+      const status = document.getElementById('admin-prod-status').value;
+      const badge = document.getElementById('admin-prod-badge').value.trim() || 'Favorito ✨';
+      const optionsRaw = document.getElementById('admin-prod-options').value.trim();
+      const image = normalizeGitHubRawUrl(document.getElementById('admin-prod-image').value.trim());
+      const description = document.getElementById('admin-prod-desc').value.trim() || 'Producto seleccionado de hairclips.atita.';
+
+      if (!name || price <= 0) {
+        showToast('⚠️ Escribe el nombre y un precio válido');
+        return;
+      }
+
+      const options = optionsRaw
+        ? optionsRaw.split(',').map(s => s.trim()).filter(Boolean)
+        : ['Presentación Original'];
+
+      const productId = editId || ('prod-' + Date.now());
+      const existingIdx = PRODUCTS.findIndex(p => p.id === productId);
+      const baseIllustration = existingIdx >= 0 ? PRODUCTS[existingIdx].illustration : 'flower-clip';
+
+      const updatedObj = {
+        id: productId,
+        name,
+        category,
+        subSection: subVal || undefined,
+        brand: category === 'Productos Importados' ? (subVal || undefined) : undefined,
+        price,
+        status,
+        available: status !== 'soldout',
+        badge,
+        description,
+        options,
+        image: image || undefined,
+        illustration: baseIllustration
+      };
+
+      if (existingIdx >= 0) {
+        PRODUCTS[existingIdx] = { ...PRODUCTS[existingIdx], ...updatedObj };
+      } else {
+        PRODUCTS.unshift(updatedObj);
+      }
+
+      localStorage.setItem('atita_products_cloud_cache_v1', JSON.stringify(PRODUCTS));
+      renderCatalog();
+      renderAdminProductList();
+      closeAdminProductEditor();
+
+      if (firestoreDb) {
+        try {
+          await firestoreDb.collection('productos_atita').doc(productId).set(updatedObj);
+          showToast('🔥 Guardado en la nube y publicado en vivo');
+        } catch (e) {
+          showToast('💾 Guardado localmente (revisa permisos de Firebase)');
+        }
+      } else {
+        showToast('💾 Producto guardado en tu catálogo');
+      }
+    }
+
+    async function toggleAdminProductStock(prodId) {
+      const prod = PRODUCTS.find(p => p.id === prodId);
+      if (!prod) return;
+      const currentlySoldOut = prod.status === 'soldout' || prod.available === false;
+      prod.status = currentlySoldOut ? 'available' : 'soldout';
+      prod.available = currentlySoldOut;
+
+      localStorage.setItem('atita_products_cloud_cache_v1', JSON.stringify(PRODUCTS));
+      renderCatalog();
+      renderAdminProductList();
+
+      if (firestoreDb) {
+        try {
+          await firestoreDb.collection('productos_atita').doc(prodId).update({
+            status: prod.status,
+            available: prod.available
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function deleteAdminProduct(prodId) {
+      const idx = PRODUCTS.findIndex(p => p.id === prodId);
+      if (idx === -1) return;
+      PRODUCTS.splice(idx, 1);
+      localStorage.setItem('atita_products_cloud_cache_v1', JSON.stringify(PRODUCTS));
+      renderCatalog();
+      renderAdminProductList();
+
+      if (firestoreDb) {
+        try {
+          await firestoreDb.collection('productos_atita').doc(prodId).delete();
+        } catch (e) {}
+      }
+      showToast('🗑️ Producto eliminado');
+    }
+
+    function resetCatalogToDefault() {
+      PRODUCTS.splice(0, PRODUCTS.length, ...JSON.parse(JSON.stringify(DEFAULT_PRODUCTS_SNAPSHOT)));
+      localStorage.removeItem('atita_products_cloud_cache_v1');
+      renderCatalog();
+      renderAdminProductList();
+      showToast('↺ Catálogo base restaurado');
+    }
+
+    function renderAdminProductList() {
+      const listEl = document.getElementById('admin-products-list');
+      if (!listEl) return;
+      const q = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(p =>
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        (p.subSection || '').toLowerCase().includes(q)
+      );
+
+      listEl.innerHTML = filtered.map(p => {
+        const isSoldOut = p.status === 'soldout' || p.available === false;
+        return `
+          <div class="bg-white rounded-2xl border border-pastelBlush p-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-12 h-12 rounded-xl bg-pastelPink/40 border border-pastelBlush overflow-hidden flex items-center justify-center shrink-0">
+                ${p.image
+                  ? `<img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+                  : `<span class="text-lg">🎀</span>`}
+              </div>
+              <div class="min-w-0">
+                <h5 class="font-retro font-bold text-sm text-chocoBrown truncate">${p.name}</h5>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-chocoBrown/70">
+                  <span class="font-extrabold text-chocoDark">${formatCOP(p.price)}</span>
+                  <span>•</span>
+                  <span>${p.category}${p.subSection ? ' (' + p.subSection + ')' : ''}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="toggleAdminProductStock('${p.id}')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold border cursor-pointer ${
+                  isSoldOut
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                }"
+              >
+                ${isSoldOut ? '🚫 Agotado' : '✓ Disponible'}
+              </button>
+              <button
+                type="button"
+                onclick="editAdminProduct('${p.id}')"
+                class="px-3 py-1 rounded-full bg-pastelPink hover:bg-chocoBrown hover:text-creamBg text-chocoBrown text-[11px] font-bold transition-colors cursor-pointer"
+              >
+                ✏️ Editar
+              </button>
+              <button
+                type="button"
+                onclick="deleteAdminProduct('${p.id}')"
+                title="Eliminar"
+                class="w-7 h-7 rounded-full bg-creamBg hover:bg-rose-600 hover:text-white text-chocoBrown/70 text-xs font-bold flex items-center justify-center transition-colors cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
   </script>
 </body>
 </html>
