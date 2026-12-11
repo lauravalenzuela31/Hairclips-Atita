@@ -188,34 +188,34 @@
   </header>
 
   <!-- Sección Hero Original Retro Chic -->
-  <section class="relative bg-pastelPink pt-8 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
-    <!-- Elementos decorativos flotantes alrededor del título del Hero (solo en tablet/escritorio para no encimar texto en móvil) -->
-    <div class="hidden sm:block pointer-events-none select-none" aria-hidden="true">
+  <section class="relative bg-pastelPink pt-10 pb-16 sm:pt-14 sm:pb-24 overflow-hidden">
+    <!-- Elementos decorativos flotantes alrededor del título del Hero (visibles en móvil, tablet y escritorio) -->
+    <div class="block pointer-events-none select-none" aria-hidden="true">
       <img
         src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/1.png"
         alt=""
-        class="block absolute top-4 left-3 lg:left-6 w-24 lg:w-32 h-auto object-contain animate-float opacity-90 drop-shadow-md -rotate-12"
+        class="block absolute top-2 left-2 sm:top-4 sm:left-3 lg:left-6 w-14 sm:w-24 lg:w-32 h-auto object-contain animate-float opacity-90 drop-shadow-md -rotate-12"
         style="animation-delay: 0s;"
         onerror="this.style.display='none'"
       />
       <img
         src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/2.png"
         alt=""
-        class="block absolute top-3 left-[42%] lg:left-[43%] w-22 lg:w-28 h-auto object-contain animate-float opacity-90 drop-shadow-md rotate-12"
+        class="block absolute top-2 right-2 sm:right-auto sm:top-3 sm:left-[42%] lg:left-[43%] w-14 sm:w-22 lg:w-28 h-auto object-contain animate-float opacity-90 drop-shadow-md rotate-12"
         style="animation-delay: 0.9s;"
         onerror="this.style.display='none'"
       />
       <img
         src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/3.png"
         alt=""
-        class="block absolute top-[44%] left-1 lg:left-4 w-24 lg:w-32 h-auto object-contain animate-float opacity-90 drop-shadow-md rotate-6"
+        class="block absolute top-[35%] sm:top-[44%] left-1 lg:left-4 w-12 sm:w-24 lg:w-32 h-auto object-contain animate-float opacity-85 sm:opacity-90 drop-shadow-md rotate-6"
         style="animation-delay: 1.7s;"
         onerror="this.style.display='none'"
       />
       <img
         src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/4.png"
         alt=""
-        class="block absolute top-[45%] left-[42%] lg:left-[44%] w-24 lg:w-32 h-auto object-contain animate-float opacity-90 drop-shadow-md -rotate-6"
+        class="block absolute top-[36%] right-1 sm:right-auto sm:top-[45%] sm:left-[42%] lg:left-[44%] w-12 sm:w-24 lg:w-32 h-auto object-contain animate-float opacity-85 sm:opacity-90 drop-shadow-md -rotate-6"
         style="animation-delay: 2.4s;"
         onerror="this.style.display='none'"
       />
@@ -224,7 +224,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
       
       <!-- Texto Principal Hero (Izquierda) -->
-      <div class="lg:col-span-6 text-center lg:text-left bg-pastelPink/85 sm:bg-transparent rounded-3xl p-2 sm:p-0">
+      <div class="lg:col-span-6 text-center lg:text-left bg-pastelPink/80 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none rounded-3xl px-4 py-3 sm:p-0">
         <span class="font-script text-3xl sm:text-4xl text-bubblegum block mb-1">
           Tu rincón favorito de belleza
         </span>
@@ -417,20 +417,20 @@
        SECCIÓN DESTACADA SUPERIOR: LOS MÁS VENDIDOS (ESTILO WISHLIST / CANASTILLA)
        ===================================================================== -->
   <section id="mas-vendidos" class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16">
-    <div class="bg-[#F5EBE4] rounded-[2.5rem] border-2 border-pastelBlush p-7 sm:p-12 shadow-sm relative overflow-hidden">
+    <div class="bg-[#F5EBE4] rounded-[2.5rem] border-2 border-pastelBlush p-5 sm:p-12 shadow-sm relative overflow-hidden">
       
       <!-- Encabezado Editorial tipo Wishlist -->
-      <div class="text-center mb-8 sm:mb-10">
-        <span class="font-retro italic text-xl sm:text-2xl text-chocoBrown/85 block mb-0.5">
+      <div class="text-center mb-6 sm:mb-10">
+        <span class="font-retro italic text-lg sm:text-2xl text-chocoBrown/85 block mb-0.5">
           Los favoritos de nuestra tienda
         </span>
-        <h2 class="font-retro font-extrabold text-3xl sm:text-5xl tracking-[0.14em] uppercase text-chocoDark">
+        <h2 class="font-retro font-extrabold text-2xl sm:text-5xl tracking-[0.12em] sm:tracking-[0.14em] uppercase text-chocoDark">
           MÁS VENDIDOS
         </h2>
       </div>
 
       <!-- Composición Central: Canastilla Metálica + Stickers de Productos + Etiquetas con Flechas -->
-      <div class="relative max-w-3xl mx-auto py-2 sm:py-4">
+      <div class="relative max-w-3xl mx-auto py-1 sm:py-4">
         <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-4">
           
           <!-- Columna Izquierda de Etiquetas (Escritorio) -->
@@ -458,44 +458,45 @@
             </button>
           </div>
 
-          <!-- Centro: Canastilla Metálica Aesthetic con Productos Recortados (Stickers Blancos) -->
+          <!-- Centro: Canastilla Metálica Aesthetic con Productos Recortados (Cuadrícula 2x2 ordenada en móvil, stickers flotantes en escritorio) -->
           <div class="md:col-span-6 flex justify-center relative">
             <!-- Aura / degradado rosado detrás de la canastilla -->
-            <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-[#EC4899]/45 via-[#F472B6]/55 to-[#FBCFE8]/75 blur-3xl scale-105 pointer-events-none"></div>
-            <div class="absolute inset-4 rounded-full bg-[#F43F5E]/25 blur-2xl pointer-events-none"></div>
+            <div class="absolute -inset-3 sm:-inset-4 rounded-full bg-gradient-to-tr from-[#EC4899]/40 via-[#F472B6]/50 to-[#FBCFE8]/70 blur-2xl sm:blur-3xl scale-105 pointer-events-none"></div>
 
-            <div class="relative z-10 w-full max-w-[360px] sm:max-w-[400px] aspect-square rounded-[2rem] border-[3px] border-[#9C8E85] bg-gradient-to-br from-[#F9F3EE] to-[#EDE2D9] shadow-[0_14px_34px_rgba(219,39,119,0.22)] p-4 flex items-center justify-center">
+            <div class="relative z-10 w-full max-w-[330px] sm:max-w-[400px] md:aspect-square rounded-[2rem] border-[3px] border-[#9C8E85] bg-gradient-to-br from-[#F9F3EE] to-[#EDE2D9] shadow-[0_14px_34px_rgba(219,39,119,0.22)] p-3.5 sm:p-4 flex items-center justify-center">
               
               <!-- Rejilla Metálica de Fondo -->
-              <div class="absolute inset-3 rounded-[1.5rem] border-2 border-[#A89B92]/80 pointer-events-none" style="background-image: linear-gradient(to right, rgba(138, 124, 115, 0.28) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(138, 124, 115, 0.28) 1.5px, transparent 1.5px); background-size: 22px 22px;"></div>
-              <div class="absolute inset-5 rounded-[1.25rem] border border-[#A89B92]/60 pointer-events-none"></div>
+              <div class="absolute inset-2.5 sm:inset-3 rounded-[1.5rem] border-2 border-[#A89B92]/80 pointer-events-none" style="background-image: linear-gradient(to right, rgba(138, 124, 115, 0.28) 1.5px, transparent 1.5px), linear-gradient(to bottom, rgba(138, 124, 115, 0.28) 1.5px, transparent 1.5px); background-size: 20px 20px;"></div>
+              <div class="absolute inset-4 sm:inset-5 rounded-[1.25rem] border border-[#A89B92]/60 pointer-events-none"></div>
 
-              <!-- 5 Productos Bestsellers estilo Sticker con Borde Blanco -->
-              <!-- 1. Arriba Izquierda: Gloss KIKO Milano -->
-              <button onclick="addToCart('imp-kiko')" title="Agregar Gloss KIKO Milano" class="absolute top-2.5 left-3 sm:top-3 sm:left-4 -rotate-6 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
-                <img src="https://i.pinimg.com/736x/49/d9/8a/49d98a4470762ba331133f84755bb7a7.jpg" alt="Gloss KIKO Milano" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-xl" onerror="this.style.display='none'"/>
-                <span class="text-[11px] font-extrabold text-chocoDark mt-1">$75.000</span>
-              </button>
+              <!-- Contenedor Responsivo: Grid 2x2 limpio en móvil, libre con rotación en escritorio -->
+              <div class="relative z-10 w-full grid grid-cols-2 gap-2.5 sm:gap-3 md:block md:h-full">
+                <!-- 1. Gloss KIKO Milano -->
+                <button onclick="addToCart('imp-kiko')" title="Agregar Gloss KIKO Milano" class="md:absolute md:top-2.5 md:left-3 -rotate-2 md:-rotate-6 hover:rotate-0 hover:scale-105 transition-all bg-white p-2 sm:p-2.5 rounded-2xl shadow-md border-2 sm:border-4 border-white cursor-pointer flex flex-col items-center">
+                  <img src="https://i.pinimg.com/736x/49/d9/8a/49d98a4470762ba331133f84755bb7a7.jpg" alt="Gloss KIKO Milano" class="w-full aspect-square max-w-[104px] md:w-26 md:h-26 object-cover rounded-xl" onerror="this.style.display='none'"/>
+                  <span class="text-[10px] sm:text-[11px] font-extrabold text-chocoDark mt-1">$75.000</span>
+                </button>
 
-              <!-- 2. Arriba Derecha: Perfume capilar de miel Click Hair -->
-              <button onclick="addToCart('ch-perfume-miel')" title="Agregar Perfume capilar de miel Click Hair" class="absolute top-2.5 right-3 sm:top-3 sm:right-4 rotate-6 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
-                <img src="https://palatsi.com.co/wp-content/uploads/2025/10/Diseno_sin_titulo_1_47bb21c9-891f-4b54-a13c-83517bfa579c.jpg" alt="Perfume capilar de miel Click Hair" class="w-24 h-24 sm:w-28 sm:h-28 object-cover rounded-xl" onerror="this.outerHTML='<div class=\'w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-amber-100/70 flex items-center justify-center\'><svg viewBox=\'0 0 120 120\' class=\'w-20 h-20\'><rect x=\'38\' y=\'46\' width=\'44\' height=\'48\' rx=\'12\' fill=\'#F59E0B\' stroke=\'#7E5649\' stroke-width=\'3\'/><circle cx=\'60\' cy=\'32\' r=\'12\' fill=\'#FADADD\' stroke=\'#7E5649\' stroke-width=\'3\'/></svg></div>';" />
-                <span class="text-[11px] font-extrabold text-chocoDark mt-1">$59.900</span>
-              </button>
+                <!-- 2. Perfume capilar de miel Click Hair -->
+                <button onclick="addToCart('ch-perfume-miel')" title="Agregar Perfume capilar de miel Click Hair" class="md:absolute md:top-2.5 md:right-3 rotate-2 md:rotate-6 hover:rotate-0 hover:scale-105 transition-all bg-white p-2 sm:p-2.5 rounded-2xl shadow-md border-2 sm:border-4 border-white cursor-pointer flex flex-col items-center">
+                  <img src="https://palatsi.com.co/wp-content/uploads/2025/10/Diseno_sin_titulo_1_47bb21c9-891f-4b54-a13c-83517bfa579c.jpg" alt="Perfume capilar de miel Click Hair" class="w-full aspect-square max-w-[104px] md:w-26 md:h-26 object-cover rounded-xl" onerror="this.outerHTML='<div class=\'w-20 h-20 md:w-26 md:h-26 rounded-xl bg-amber-100/70 flex items-center justify-center\'><svg viewBox=\'0 0 120 120\' class=\'w-16 h-16\'><rect x=\'38\' y=\'46\' width=\'44\' height=\'48\' rx=\'12\' fill=\'#F59E0B\' stroke=\'#7E5649\' stroke-width=\'3\'/><circle cx=\'60\' cy=\'32\' r=\'12\' fill=\'#FADADD\' stroke=\'#7E5649\' stroke-width=\'3\'/></svg></div>';" />
+                  <span class="text-[10px] sm:text-[11px] font-extrabold text-chocoDark mt-1">$59.900</span>
+                </button>
 
-              <!-- 3. Abajo Izquierda: Pascal de Rapunzel -->
-              <button onclick="addToCart('acc-pascal-rapunzel')" title="Agregar Pascal de Rapunzel" class="absolute bottom-7 left-3 sm:bottom-8 sm:left-4 rotate-3 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
-                <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/12.jpeg" alt="Pascal de Rapunzel" class="w-22 h-22 sm:w-24 sm:h-24 object-cover rounded-xl" onerror="this.style.display='none'" />
-                <span class="text-[11px] font-extrabold text-chocoDark mt-1">$14.000</span>
-              </button>
+                <!-- 3. Pascal de Rapunzel -->
+                <button onclick="addToCart('acc-pascal-rapunzel')" title="Agregar Pascal de Rapunzel" class="md:absolute md:bottom-4 md:left-3 rotate-1 md:rotate-3 hover:rotate-0 hover:scale-105 transition-all bg-white p-2 sm:p-2.5 rounded-2xl shadow-md border-2 sm:border-4 border-white cursor-pointer flex flex-col items-center">
+                  <img src="https://raw.githubusercontent.com/lauravalenzuela31/fotos.at/main/12.jpeg" alt="Pascal de Rapunzel" class="w-full aspect-square max-w-[104px] md:w-24 md:h-24 object-cover rounded-xl" onerror="this.style.display='none'" />
+                  <span class="text-[10px] sm:text-[11px] font-extrabold text-chocoDark mt-1">$14.000</span>
+                </button>
 
-              <!-- 4. Abajo Derecha: Gel de Aloe vera -->
-              <button onclick="addToCart('skg-aloe-vera')" title="Agregar Gel de Aloe vera" class="absolute bottom-7 right-3 sm:bottom-8 sm:right-4 -rotate-3 hover:rotate-0 hover:scale-105 transition-all bg-white p-2.5 rounded-2xl shadow-md border-4 border-white cursor-pointer flex flex-col items-center">
-                <div class="w-22 h-22 sm:w-24 sm:h-24 rounded-xl overflow-hidden">
-                  <img src="https://girlymaquillaje.com/wp-content/uploads/2026/10/gel-hidratante-con-aloe-vera-girly-01.webp" alt="Gel de Aloe vera" class="w-full h-full object-cover scale-150" onerror="this.parentElement.outerHTML='<div class=\'w-22 h-22 sm:w-24 sm:h-24 rounded-xl bg-emerald-100/70 flex items-center justify-center text-3xl\'>🌿</div>';" />
-                </div>
-                <span class="text-[11px] font-extrabold text-chocoDark mt-1">$32.000</span>
-              </button>
+                <!-- 4. Gel de Aloe vera -->
+                <button onclick="addToCart('skg-aloe-vera')" title="Agregar Gel de Aloe vera" class="md:absolute md:bottom-4 md:right-3 -rotate-1 md:-rotate-3 hover:rotate-0 hover:scale-105 transition-all bg-white p-2 sm:p-2.5 rounded-2xl shadow-md border-2 sm:border-4 border-white cursor-pointer flex flex-col items-center">
+                  <div class="w-full aspect-square max-w-[104px] md:w-24 md:h-24 rounded-xl overflow-hidden">
+                    <img src="https://girlymaquillaje.com/wp-content/uploads/2026/10/gel-hidratante-con-aloe-vera-girly-01.webp" alt="Gel de Aloe vera" class="w-full h-full object-cover scale-150" onerror="this.parentElement.outerHTML='<div class=\'w-20 h-20 md:w-24 md:h-24 rounded-xl bg-emerald-100/70 flex items-center justify-center text-3xl\'>🌿</div>';" />
+                  </div>
+                  <span class="text-[10px] sm:text-[11px] font-extrabold text-chocoDark mt-1">$32.000</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -526,7 +527,7 @@
         </div>
 
         <!-- Píldoras Rápidas en Móvil para agregar directo con un toque -->
-        <div class="flex md:hidden flex-wrap items-center justify-center gap-2 mt-7">
+        <div class="flex md:hidden flex-wrap items-center justify-center gap-2 mt-6">
           <button onclick="addToCart('imp-kiko')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Gloss KIKO</button>
           <button onclick="addToCart('ch-perfume-miel')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Perfume de miel</button>
           <button onclick="addToCart('acc-pascal-rapunzel')" class="px-3 py-1.5 rounded-full bg-[#EAE0D8] text-chocoDark text-xs font-bold">+ Pascal de Rapunzel</button>
@@ -535,9 +536,9 @@
       </div>
 
       <!-- Pie Editorial con Corazón y Frase -->
-      <div class="text-center mt-8 sm:mt-10">
+      <div class="text-center mt-6 sm:mt-10 pb-8 md:pb-0">
         <div class="text-[#B69B8D] text-lg mb-1">🤎</div>
-        <p class="font-retro italic text-sm sm:text-base text-chocoBrown/85">
+        <p class="font-retro italic text-sm sm:text-base text-chocoBrown/85 px-2">
           Toca cualquier favorito para agregarlo directo a tu carrito.
         </p>
       </div>
